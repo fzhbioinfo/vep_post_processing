@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vpp.mapping &mdash; vep_post_processing unknown documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b76e3c8a" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=19f00094" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=680b02e7"></script>
+        <script src="../../_static/doctools.js?v=888ff710"></script>
+        <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            vep_post_processing
+          </a>
+              <div class="version">
+                unknown
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributions &amp; Help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../authors.html">Authors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/modules.html">Module Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">vep_post_processing</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">vpp.mapping</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for vpp.mapping</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;字段内容映射/注释</span>
+<span class="sd">&quot;&quot;&quot;</span>
+<div class="viewcode-block" id="get_symbol"><a class="viewcode-back" href="../../api/vpp.html#vpp.mapping.get_symbol">[docs]</a><span class="k">def</span> <span class="nf">get_symbol</span><span class="p">(</span><span class="n">id_symbol_dic</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">gene_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;获取基因名称</span>
+
+<span class="sd">    :param id_symbol_dic: EntrezID与基因名称映射</span>
+<span class="sd">    :type id_symbol_dic: dict</span>
+<span class="sd">    :param gene_id: 基因ID</span>
+<span class="sd">    :type gene_id: str</span>
+<span class="sd">    :return: 基因名称</span>
+<span class="sd">    :rtype: str</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">symbol</span> <span class="o">=</span> <span class="n">id_symbol_dic</span><span class="p">[</span><span class="n">gene_id</span><span class="p">]</span>
+    <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+        <span class="n">symbol</span> <span class="o">=</span> <span class="s1">&#39;-&#39;</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;EntrezID:</span><span class="si">{</span><span class="n">gene_id</span><span class="si">}</span><span class="s1"> not found!&#39;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">symbol</span></div>
+
+
+<div class="viewcode-block" id="get_info"><a class="viewcode-back" href="../../api/vpp.html#vpp.mapping.get_info">[docs]</a><span class="k">def</span> <span class="nf">get_info</span><span class="p">(</span><span class="n">info_dic</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;获取字典key内容</span>
+
+<span class="sd">    :param info_dic: 信息字典</span>
+<span class="sd">    :type info_dic: dict</span>
+<span class="sd">    :param _id: key</span>
+<span class="sd">    :type _id: str</span>
+<span class="sd">    :return: 信息</span>
+<span class="sd">    :rtype: str</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">info_dic</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">_id</span><span class="p">,</span> <span class="s1">&#39;-&#39;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="get_var_type"><a class="viewcode-back" href="../../api/vpp.html#vpp.mapping.get_var_type">[docs]</a><span class="k">def</span> <span class="nf">get_var_type</span><span class="p">(</span><span class="n">variant_class</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;突变类型转化</span>
+
+<span class="sd">    :param variant_class: VEP VARIANT_CLASS</span>
+<span class="sd">    :type variant_class: str</span>
+<span class="sd">    :raises ValueError: 如果是非预期的类型</span>
+<span class="sd">    :return: 突变类型</span>
+<span class="sd">    :rtype: str</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">class_dic</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;SNV&#39;</span><span class="p">:</span><span class="s1">&#39;snv&#39;</span><span class="p">,</span> <span class="s1">&#39;indel&#39;</span><span class="p">:</span> <span class="s1">&#39;delins&#39;</span><span class="p">,</span> <span class="s1">&#39;deletion&#39;</span><span class="p">:</span> <span class="s1">&#39;del&#39;</span><span class="p">,</span> <span class="s1">&#39;insertion&#39;</span><span class="p">:</span> <span class="s1">&#39;ins&#39;</span><span class="p">,</span> <span class="s1">&#39;substitution&#39;</span><span class="p">:</span> <span class="s1">&#39;delins&#39;</span><span class="p">}</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">var_type</span> <span class="o">=</span> <span class="n">class_dic</span><span class="p">[</span><span class="n">variant_class</span><span class="p">]</span>
+    <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+        <span class="n">var_type</span> <span class="o">=</span><span class="s1">&#39;-&#39;</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Unexpected variant_class! </span><span class="si">{</span><span class="n">variant_class</span><span class="si">}</span><span class="s1"> not in </span><span class="si">{</span><span class="n">class_dic</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span><span class="si">}</span><span class="s1">.&#39;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">var_type</span></div>
+
+
+<div class="viewcode-block" id="change_clinvar_star"><a class="viewcode-back" href="../../api/vpp.html#vpp.mapping.change_clinvar_star">[docs]</a><span class="k">def</span> <span class="nf">change_clinvar_star</span><span class="p">(</span><span class="n">annotation</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;改变ClinVar_STAR结果</span>
+
+<span class="sd">    :param annotation: clinvar CLNREVSTAT</span>
+<span class="sd">    :type annotation: str</span>
+<span class="sd">    :return: 星级</span>
+<span class="sd">    :rtype: str</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">star_dic</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;practice_guideline&#39;</span><span class="p">:</span> <span class="s1">&#39;4&#39;</span><span class="p">,</span> <span class="s1">&#39;reviewed_by_expert_panel&#39;</span><span class="p">:</span> <span class="s1">&#39;3&#39;</span><span class="p">,</span> <span class="s1">&#39;criteria_provided,_multiple_submitters,_no_conflicts&#39;</span><span class="p">:</span> <span class="s1">&#39;2&#39;</span><span class="p">,</span>
+                <span class="s1">&#39;criteria_provided,_conflicting_interpretations&#39;</span><span class="p">:</span> <span class="s1">&#39;1&#39;</span><span class="p">,</span> <span class="s1">&#39;criteria_provided,_single_submitter&#39;</span><span class="p">:</span> <span class="s1">&#39;1&#39;</span><span class="p">,</span>
+                <span class="s1">&#39;no_assertion_for_the_individual_variant&#39;</span><span class="p">:</span> <span class="s1">&#39;0&#39;</span><span class="p">,</span> <span class="s1">&#39;no_assertion_criteria_provided&#39;</span><span class="p">:</span> <span class="s1">&#39;0&#39;</span><span class="p">,</span> <span class="s1">&#39;no_assertion_provided&#39;</span><span class="p">:</span> <span class="s1">&#39;0&#39;</span><span class="p">}</span>
+    <span class="k">return</span> <span class="n">star_dic</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">annotation</span><span class="p">,</span> <span class="s1">&#39;-&#39;</span><span class="p">)</span> <span class="k">if</span> <span class="n">annotation</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;0&#39;</span><span class="p">,</span> <span class="s1">&#39;1&#39;</span><span class="p">,</span> <span class="s1">&#39;2&#39;</span><span class="p">,</span> <span class="s1">&#39;3&#39;</span><span class="p">,</span> <span class="s1">&#39;4&#39;</span><span class="p">]</span> <span class="k">else</span> <span class="n">annotation</span></div>
+
+
+<div class="viewcode-block" id="consequence_to_function"><a class="viewcode-back" href="../../api/vpp.html#vpp.mapping.consequence_to_function">[docs]</a><span class="k">def</span> <span class="nf">consequence_to_function</span><span class="p">(</span><span class="n">consequence</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;consequence转化为bgianno的功能</span>
+<span class="sd">    并不是所有的都能对应,没法对应就保留原来的</span>
+
+<span class="sd">    :param consequence: VEP Consequence</span>
+<span class="sd">    :type consequence: str</span>
+<span class="sd">    :return: bgianno Function</span>
+<span class="sd">    :rtype: str</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">consequence1</span> <span class="o">=</span> <span class="n">consequence</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;,&#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">consequence1</span> <span class="o">==</span> <span class="s1">&#39;splice_region_variant&#39;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s1">&#39;start_retained_variant&#39;</span> <span class="ow">in</span> <span class="n">consequence</span><span class="p">:</span>
+            <span class="n">consequence1</span> <span class="o">=</span> <span class="s1">&#39;start_retained_variant&#39;</span>
+        <span class="k">elif</span> <span class="s1">&#39;stop_retained_variant&#39;</span> <span class="ow">in</span> <span class="n">consequence</span><span class="p">:</span>
+            <span class="n">consequence1</span> <span class="o">=</span> <span class="s1">&#39;stop_retained_variant&#39;</span>
+        <span class="k">elif</span> <span class="s1">&#39;synonymous_variant&#39;</span> <span class="ow">in</span> <span class="n">consequence</span><span class="p">:</span>
+            <span class="n">consequence1</span> <span class="o">=</span><span class="s1">&#39;synonymous_variant&#39;</span>
+        <span class="k">elif</span> <span class="s1">&#39;5_prime_UTR_variant&#39;</span> <span class="ow">in</span> <span class="n">consequence</span><span class="p">:</span>
+            <span class="n">consequence1</span> <span class="o">=</span> <span class="s1">&#39;5_prime_UTR_variant&#39;</span>
+        <span class="k">elif</span> <span class="s1">&#39;3_prime_UTR_variant&#39;</span> <span class="ow">in</span> <span class="n">consequence</span><span class="p">:</span>
+            <span class="n">consequence1</span> <span class="o">=</span> <span class="s1">&#39;3_prime_UTR_variant&#39;</span>
+    <span class="n">consequence_dic</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;splice_acceptor_variant&#39;</span><span class="p">:</span> <span class="s1">&#39;splice-3&#39;</span><span class="p">,</span> <span class="s1">&#39;splice_donor_variant&#39;</span><span class="p">:</span> <span class="s1">&#39;splice-5&#39;</span><span class="p">,</span>
+                       <span class="s1">&#39;stop_gained&#39;</span><span class="p">:</span> <span class="s1">&#39;stop-gain&#39;</span><span class="p">,</span> <span class="s1">&#39;frameshift_variant&#39;</span><span class="p">:</span> <span class="s1">&#39;frameshift&#39;</span><span class="p">,</span> <span class="s1">&#39;stop_lost&#39;</span><span class="p">:</span> <span class="s1">&#39;stop-loss&#39;</span><span class="p">,</span>
+                       <span class="s1">&#39;start_lost&#39;</span><span class="p">:</span> <span class="s1">&#39;init-loss&#39;</span><span class="p">,</span> <span class="s1">&#39;inframe_insertion&#39;</span><span class="p">:</span> <span class="s1">&#39;cds-ins&#39;</span><span class="p">,</span> <span class="s1">&#39;inframe_deletion&#39;</span><span class="p">:</span> <span class="s1">&#39;cds-del&#39;</span><span class="p">,</span>
+                       <span class="s1">&#39;missense_variant&#39;</span><span class="p">:</span> <span class="s1">&#39;missense&#39;</span><span class="p">,</span> <span class="s1">&#39;protein_altering_variant&#39;</span><span class="p">:</span> <span class="s1">&#39;cds-indel&#39;</span> <span class="p">,</span>
+                       <span class="s1">&#39;splice_donor_5th_base_variant&#39;</span><span class="p">:</span> <span class="s1">&#39;intron&#39;</span><span class="p">,</span> <span class="s1">&#39;splice_region_variant&#39;</span><span class="p">:</span> <span class="s1">&#39;intron&#39;</span><span class="p">,</span>
+                       <span class="s1">&#39;splice_donor_region_variant&#39;</span><span class="p">:</span> <span class="s1">&#39;intron&#39;</span><span class="p">,</span> <span class="s1">&#39;splice_polypyrimidine_tract_variant&#39;</span><span class="p">:</span> <span class="s1">&#39;intron&#39;</span><span class="p">,</span>
+                       <span class="s1">&#39;start_retained_variant&#39;</span><span class="p">:</span> <span class="s1">&#39;alt-start&#39;</span><span class="p">,</span> <span class="s1">&#39;stop_retained_variant&#39;</span><span class="p">:</span> <span class="s1">&#39;stop-retained&#39;</span><span class="p">,</span>
+                       <span class="s1">&#39;synonymous_variant&#39;</span><span class="p">:</span> <span class="s1">&#39;coding-synon&#39;</span><span class="p">,</span> <span class="s1">&#39;5_prime_UTR_variant&#39;</span><span class="p">:</span> <span class="s1">&#39;utr-5&#39;</span><span class="p">,</span>
+                       <span class="s1">&#39;3_prime_UTR_variant&#39;</span><span class="p">:</span> <span class="s1">&#39;utr-3&#39;</span><span class="p">,</span> <span class="s1">&#39;non_coding_transcript_exon_variant&#39;</span><span class="p">:</span> <span class="s1">&#39;ncRNA&#39;</span><span class="p">,</span>
+                       <span class="s1">&#39;intron_variant&#39;</span><span class="p">:</span> <span class="s1">&#39;intron&#39;</span><span class="p">,</span> <span class="s1">&#39;non_coding_transcript_variant&#39;</span><span class="p">:</span> <span class="s1">&#39;ncRNA&#39;</span><span class="p">,</span>
+                       <span class="s1">&#39;upstream_gene_variant&#39;</span><span class="p">:</span> <span class="s1">&#39;promoter&#39;</span><span class="p">}</span>
+    <span class="k">return</span> <span class="n">consequence_dic</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">consequence1</span><span class="p">,</span> <span class="n">consequence1</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="change_strand"><a class="viewcode-back" href="../../api/vpp.html#vpp.mapping.change_strand">[docs]</a><span class="k">def</span> <span class="nf">change_strand</span><span class="p">(</span><span class="n">strand</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;改变strand写法</span>
+
+<span class="sd">    :param strand: VEP STRAND 1/-1</span>
+<span class="sd">    :type strand: str</span>
+<span class="sd">    :return: strand +/-</span>
+<span class="sd">    :rtype: str</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">strand_dic</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;1&#39;</span><span class="p">:</span> <span class="s1">&#39;+&#39;</span><span class="p">,</span> <span class="s1">&#39;-1&#39;</span><span class="p">:</span> <span class="s1">&#39;-&#39;</span><span class="p">}</span>
+    <span class="k">return</span> <span class="n">strand_dic</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">strand</span><span class="p">,</span> <span class="n">strand</span><span class="p">)</span></div>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, fangzhonghai.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

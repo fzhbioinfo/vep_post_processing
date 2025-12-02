@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vpp package &mdash; vep_post_processing unknown documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b76e3c8a" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js?v=680b02e7"></script>
+        <script src="../_static/doctools.js?v=888ff710"></script>
+        <script src="../_static/sphinx_highlight.js?v=4825356b"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="vpp" href="modules.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            vep_post_processing
+          </a>
+              <div class="version">
+                unknown
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../readme.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Contributions &amp; Help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../authors.html">Authors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">Module Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">vpp package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-vpp.hgvs">vpp.hgvs module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.hgvs.chgvs_corrected"><code class="docutils literal notranslate"><span class="pre">chgvs_corrected()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.hgvs.get_hgvs"><code class="docutils literal notranslate"><span class="pre">get_hgvs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.hgvs.get_mutation_name"><code class="docutils literal notranslate"><span class="pre">get_mutation_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.hgvs.get_updown_stream_chgvs"><code class="docutils literal notranslate"><span class="pre">get_updown_stream_chgvs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.hgvs.reverse_complement"><code class="docutils literal notranslate"><span class="pre">reverse_complement()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.hgvs.three_letter_aa_to_one"><code class="docutils literal notranslate"><span class="pre">three_letter_aa_to_one()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-vpp.mapping">vpp.mapping module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.mapping.change_clinvar_star"><code class="docutils literal notranslate"><span class="pre">change_clinvar_star()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.mapping.change_strand"><code class="docutils literal notranslate"><span class="pre">change_strand()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.mapping.consequence_to_function"><code class="docutils literal notranslate"><span class="pre">consequence_to_function()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.mapping.get_info"><code class="docutils literal notranslate"><span class="pre">get_info()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.mapping.get_symbol"><code class="docutils literal notranslate"><span class="pre">get_symbol()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.mapping.get_var_type"><code class="docutils literal notranslate"><span class="pre">get_var_type()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-vpp.process">vpp.process module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.process.cal_max_af"><code class="docutils literal notranslate"><span class="pre">cal_max_af()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.process.fix_zygosity"><code class="docutils literal notranslate"><span class="pre">fix_zygosity()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.process.get_exon_intron_id"><code class="docutils literal notranslate"><span class="pre">get_exon_intron_id()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.process.get_first"><code class="docutils literal notranslate"><span class="pre">get_first()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.process.get_flank_seq"><code class="docutils literal notranslate"><span class="pre">get_flank_seq()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.process.get_func_region"><code class="docutils literal notranslate"><span class="pre">get_func_region()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.process.get_rs_id"><code class="docutils literal notranslate"><span class="pre">get_rs_id()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.process.get_transcript_detail"><code class="docutils literal notranslate"><span class="pre">get_transcript_detail()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-vpp.read_data">vpp.read_data module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.read_data.read_conf"><code class="docutils literal notranslate"><span class="pre">read_conf()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.read_data.read_id"><code class="docutils literal notranslate"><span class="pre">read_id()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.read_data.read_trans_info"><code class="docutils literal notranslate"><span class="pre">read_trans_info()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.read_data.read_vcf"><code class="docutils literal notranslate"><span class="pre">read_vcf()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.read_data.read_vep_anno"><code class="docutils literal notranslate"><span class="pre">read_vep_anno()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-vpp.transform">vpp.transform module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.transform.bgianno_to_vcf_format"><code class="docutils literal notranslate"><span class="pre">bgianno_to_vcf_format()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.transform.bgianno_to_vcf_vep_format"><code class="docutils literal notranslate"><span class="pre">bgianno_to_vcf_vep_format()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.transform.vcf_judge_mutype"><code class="docutils literal notranslate"><span class="pre">vcf_judge_mutype()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.transform.vcf_to_bgianno_format"><code class="docutils literal notranslate"><span class="pre">vcf_to_bgianno_format()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.transform.vcf_to_dataframe"><code class="docutils literal notranslate"><span class="pre">vcf_to_dataframe()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.transform.vcf_to_vep_bgianno_format"><code class="docutils literal notranslate"><span class="pre">vcf_to_vep_bgianno_format()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.transform.vcf_to_vep_format"><code class="docutils literal notranslate"><span class="pre">vcf_to_vep_format()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.transform.vep_to_vcf_bgianno_format"><code class="docutils literal notranslate"><span class="pre">vep_to_vcf_bgianno_format()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.transform.vep_to_vcf_format"><code class="docutils literal notranslate"><span class="pre">vep_to_vcf_format()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-vpp.unify">vpp.unify module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.unify.change_invaild_annotation"><code class="docutils literal notranslate"><span class="pre">change_invaild_annotation()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.unify.change_mutation_taster"><code class="docutils literal notranslate"><span class="pre">change_mutation_taster()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.unify.change_polyphen2"><code class="docutils literal notranslate"><span class="pre">change_polyphen2()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.unify.change_sift"><code class="docutils literal notranslate"><span class="pre">change_sift()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.unify.get_spliceai_pred"><code class="docutils literal notranslate"><span class="pre">get_spliceai_pred()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-vpp.utils">vpp.utils module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.utils.header_rename"><code class="docutils literal notranslate"><span class="pre">header_rename()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.utils.is_mitochondria"><code class="docutils literal notranslate"><span class="pre">is_mitochondria()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.utils.process_annotation"><code class="docutils literal notranslate"><span class="pre">process_annotation()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.utils.process_mitochondria"><code class="docutils literal notranslate"><span class="pre">process_mitochondria()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vpp.utils.run"><code class="docutils literal notranslate"><span class="pre">run()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-vpp">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">vep_post_processing</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">vpp</a></li>
+      <li class="breadcrumb-item active">vpp package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/vpp.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="vpp-package">
+<h1>vpp package<a class="headerlink" href="#vpp-package" title="Permalink to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Permalink to this heading"></a></h2>
+</section>
+<section id="module-vpp.hgvs">
+<span id="vpp-hgvs-module"></span><h2>vpp.hgvs module<a class="headerlink" href="#module-vpp.hgvs" title="Permalink to this heading"></a></h2>
+<p>HGVS处理</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.hgvs.chgvs_corrected">
+<span class="sig-prename descclassname"><span class="pre">vpp.hgvs.</span></span><span class="sig-name descname"><span class="pre">chgvs_corrected</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hgvs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">given_ref</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">used_ref</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/vpp/hgvs.html#chgvs_corrected"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.hgvs.chgvs_corrected" title="Permalink to this definition"></a></dt>
+<dd><p>转录本与参考序列差异的chgvs修正</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>hgvs</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – cHGVS</p></li>
+<li><p><strong>given_ref</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – 提供的REF, VEP GIVEN_REF</p></li>
+<li><p><strong>used_ref</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – 使用的REF, VEP USED_REF</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>修正后的cHGVS</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.hgvs.get_hgvs">
+<span class="sig-prename descclassname"><span class="pre">vpp.hgvs.</span></span><span class="sig-name descname"><span class="pre">get_hgvs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hgvs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vpp/hgvs.html#get_hgvs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.hgvs.get_hgvs" title="Permalink to this definition"></a></dt>
+<dd><p>hgvs前缀和后缀提取</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>hgvs</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – VEP HGVSc/HGVSp</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>hgvs前缀和后缀</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#tuple" title="(in Python v3.9)">tuple</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.hgvs.get_mutation_name">
+<span class="sig-prename descclassname"><span class="pre">vpp.hgvs.</span></span><span class="sig-name descname"><span class="pre">get_mutation_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">transcript</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">gene</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">chgvs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">phgvs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/vpp/hgvs.html#get_mutation_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.hgvs.get_mutation_name" title="Permalink to this definition"></a></dt>
+<dd><p>突变名称提取</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>transcript</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – 转录本</p></li>
+<li><p><strong>gene</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – 基因名称</p></li>
+<li><p><strong>chgvs</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – cHGVS</p></li>
+<li><p><strong>phgvs</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – pHGVS</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>突变名称</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.hgvs.get_updown_stream_chgvs">
+<span class="sig-prename descclassname"><span class="pre">vpp.hgvs.</span></span><span class="sig-name descname"><span class="pre">get_updown_stream_chgvs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">transcript</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">hgvs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">consequence</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">cds_start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">cds_end</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">strand</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant_class</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">location</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">alt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/vpp/hgvs.html#get_updown_stream_chgvs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.hgvs.get_updown_stream_chgvs" title="Permalink to this definition"></a></dt>
+<dd><p>分析上游/下游变异的chgvs</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>transcript</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – 转录本</p></li>
+<li><p><strong>hgvs</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – cHGVS</p></li>
+<li><p><strong>consequence</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – VEP Consequence</p></li>
+<li><p><strong>cds_start</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – cds/exon起始坐标</p></li>
+<li><p><strong>cds_end</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – cds/exon终止坐标</p></li>
+<li><p><strong>strand</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – VEP STRAND</p></li>
+<li><p><strong>variant_class</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – VEP VARIANT_CLASS</p></li>
+<li><p><strong>location</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – VEP Location</p></li>
+<li><p><strong>ref</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – VEP REF_ALLELE</p></li>
+<li><p><strong>alt</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – VEP Allele</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>cHGVS</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.hgvs.reverse_complement">
+<span class="sig-prename descclassname"><span class="pre">vpp.hgvs.</span></span><span class="sig-name descname"><span class="pre">reverse_complement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dna</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/vpp/hgvs.html#reverse_complement"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.hgvs.reverse_complement" title="Permalink to this definition"></a></dt>
+<dd><p>DNA序列反向互补</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>dna</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – dna序列</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>反向互补序列</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.hgvs.three_letter_aa_to_one">
+<span class="sig-prename descclassname"><span class="pre">vpp.hgvs.</span></span><span class="sig-name descname"><span class="pre">three_letter_aa_to_one</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">phgvs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/vpp/hgvs.html#three_letter_aa_to_one"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.hgvs.three_letter_aa_to_one" title="Permalink to this definition"></a></dt>
+<dd><p>phgvs三个字母转为一字母</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>phgvs</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – pHGVS3, p.Ser218Ter</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>pHGVS1, p.S218*</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-vpp.mapping">
+<span id="vpp-mapping-module"></span><h2>vpp.mapping module<a class="headerlink" href="#module-vpp.mapping" title="Permalink to this heading"></a></h2>
+<p>字段内容映射/注释</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.mapping.change_clinvar_star">
+<span class="sig-prename descclassname"><span class="pre">vpp.mapping.</span></span><span class="sig-name descname"><span class="pre">change_clinvar_star</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">annotation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/vpp/mapping.html#change_clinvar_star"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.mapping.change_clinvar_star" title="Permalink to this definition"></a></dt>
+<dd><p>改变ClinVar_STAR结果</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>annotation</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – clinvar CLNREVSTAT</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>星级</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.mapping.change_strand">
+<span class="sig-prename descclassname"><span class="pre">vpp.mapping.</span></span><span class="sig-name descname"><span class="pre">change_strand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">strand</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/vpp/mapping.html#change_strand"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.mapping.change_strand" title="Permalink to this definition"></a></dt>
+<dd><p>改变strand写法</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>strand</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – VEP STRAND 1/-1</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>strand +/-</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.mapping.consequence_to_function">
+<span class="sig-prename descclassname"><span class="pre">vpp.mapping.</span></span><span class="sig-name descname"><span class="pre">consequence_to_function</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">consequence</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/vpp/mapping.html#consequence_to_function"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.mapping.consequence_to_function" title="Permalink to this definition"></a></dt>
+<dd><p>consequence转化为bgianno的功能
+并不是所有的都能对应,没法对应就保留原来的</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>consequence</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – VEP Consequence</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>bgianno Function</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.mapping.get_info">
+<span class="sig-prename descclassname"><span class="pre">vpp.mapping.</span></span><span class="sig-name descname"><span class="pre">get_info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">info_dic</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#dict" title="(in Python v3.9)"><span class="pre">dict</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/vpp/mapping.html#get_info"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.mapping.get_info" title="Permalink to this definition"></a></dt>
+<dd><p>获取字典key内容</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>info_dic</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#dict" title="(in Python v3.9)"><em>dict</em></a>) – 信息字典</p></li>
+<li><p><strong>_id</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – key</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>信息</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.mapping.get_symbol">
+<span class="sig-prename descclassname"><span class="pre">vpp.mapping.</span></span><span class="sig-name descname"><span class="pre">get_symbol</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id_symbol_dic</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#dict" title="(in Python v3.9)"><span class="pre">dict</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">gene_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/vpp/mapping.html#get_symbol"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.mapping.get_symbol" title="Permalink to this definition"></a></dt>
+<dd><p>获取基因名称</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id_symbol_dic</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#dict" title="(in Python v3.9)"><em>dict</em></a>) – EntrezID与基因名称映射</p></li>
+<li><p><strong>gene_id</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – 基因ID</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>基因名称</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.mapping.get_var_type">
+<span class="sig-prename descclassname"><span class="pre">vpp.mapping.</span></span><span class="sig-name descname"><span class="pre">get_var_type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">variant_class</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/vpp/mapping.html#get_var_type"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.mapping.get_var_type" title="Permalink to this definition"></a></dt>
+<dd><p>突变类型转化</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>variant_class</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – VEP VARIANT_CLASS</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3.9/library/exceptions.html#ValueError" title="(in Python v3.9)"><strong>ValueError</strong></a> – 如果是非预期的类型</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>突变类型</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-vpp.process">
+<span id="vpp-process-module"></span><h2>vpp.process module<a class="headerlink" href="#module-vpp.process" title="Permalink to this heading"></a></h2>
+<p>字段个性化处理</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.process.cal_max_af">
+<span class="sig-prename descclassname"><span class="pre">vpp.process.</span></span><span class="sig-name descname"><span class="pre">cal_max_af</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">af_list</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#list" title="(in Python v3.9)"><span class="pre">list</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/vpp/process.html#cal_max_af"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.process.cal_max_af" title="Permalink to this definition"></a></dt>
+<dd><p>计算最大AF</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>af_list</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#list" title="(in Python v3.9)"><em>list</em></a>) – 频率信息列表</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>最大AF</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.process.fix_zygosity">
+<span class="sig-prename descclassname"><span class="pre">vpp.process.</span></span><span class="sig-name descname"><span class="pre">fix_zygosity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v2.2.2)"><span class="pre">DataFrame</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">gender</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v2.2.2)"><span class="pre">DataFrame</span></a></span></span><a class="reference internal" href="../_modules/vpp/process.html#fix_zygosity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.process.fix_zygosity" title="Permalink to this definition"></a></dt>
+<dd><p>男性性染色体的Zygosity修正</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>df</strong> (<em>pd.DataFrame</em>) – 数据框包括’CHROM’, ‘Zygosity’信息, 性染色体名称包含X/Y</p></li>
+<li><p><strong>gender</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – 性别male/Male/M</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Zygosity修正后的数据框</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.process.get_exon_intron_id">
+<span class="sig-prename descclassname"><span class="pre">vpp.process.</span></span><span class="sig-name descname"><span class="pre">get_exon_intron_id</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">exon</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">intron</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/vpp/process.html#get_exon_intron_id"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.process.get_exon_intron_id" title="Permalink to this definition"></a></dt>
+<dd><p>获取exon和intron的编号</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>exon</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – VEP EXON</p></li>
+<li><p><strong>intron</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – VEP INTRON</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>exon/intron编号</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.process.get_first">
+<span class="sig-prename descclassname"><span class="pre">vpp.process.</span></span><span class="sig-name descname"><span class="pre">get_first</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">annotation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/vpp/process.html#get_first"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.process.get_first" title="Permalink to this definition"></a></dt>
+<dd><p>获取第一个annotation</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>annotation</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – VEP注释字段内容</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>‘,’分隔的第一个值</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.process.get_flank_seq">
+<span class="sig-prename descclassname"><span class="pre">vpp.process.</span></span><span class="sig-name descname"><span class="pre">get_flank_seq</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fasta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Fasta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant_class</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">location</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/vpp/process.html#get_flank_seq"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.process.get_flank_seq" title="Permalink to this definition"></a></dt>
+<dd><p>获取变异侧翼序列</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>fasta</strong> (<em>Fasta</em>) – 参考基因组</p></li>
+<li><p><strong>variant_class</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – VEP VARIANT_CLASS</p></li>
+<li><p><strong>location</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – VEP Location</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>变异侧翼序列</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.process.get_func_region">
+<span class="sig-prename descclassname"><span class="pre">vpp.process.</span></span><span class="sig-name descname"><span class="pre">get_func_region</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">transcript</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">region</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/vpp/process.html#get_func_region"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.process.get_func_region" title="Permalink to this definition"></a></dt>
+<dd><p>获取基因功能区</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>transcript</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – 转录本</p></li>
+<li><p><strong>region</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – 所有FuncRegion注释结果</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>匹配的FuncRegion注释结果</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.process.get_rs_id">
+<span class="sig-prename descclassname"><span class="pre">vpp.process.</span></span><span class="sig-name descname"><span class="pre">get_rs_id</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">info</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/vpp/process.html#get_rs_id"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.process.get_rs_id" title="Permalink to this definition"></a></dt>
+<dd><p>获取rs编号</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>info</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – VEP Existing_variation</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>rs编号</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.process.get_transcript_detail">
+<span class="sig-prename descclassname"><span class="pre">vpp.process.</span></span><span class="sig-name descname"><span class="pre">get_transcript_detail</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">info_dic</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#dict" title="(in Python v3.9)"><span class="pre">dict</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">location</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">transcript</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vpp/process.html#get_transcript_detail"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.process.get_transcript_detail" title="Permalink to this definition"></a></dt>
+<dd><p>获取转录本的蛋白编号,cds_start,cds_end(ncRNA蛋白编号则为-,获取exon起始和终止位置),MANE status</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>info_dic</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#dict" title="(in Python v3.9)"><em>dict</em></a>) – 转录本,蛋白,信息</p></li>
+<li><p><strong>location</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – VEP Location</p></li>
+<li><p><strong>transcript</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – 转录本</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>蛋白编号,cds/exon起始和终止位置,MANE status</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#tuple" title="(in Python v3.9)">tuple</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-vpp.read_data">
+<span id="vpp-read-data-module"></span><h2>vpp.read_data module<a class="headerlink" href="#module-vpp.read_data" title="Permalink to this heading"></a></h2>
+<p>“读取数据/配置</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.read_data.read_conf">
+<span class="sig-prename descclassname"><span class="pre">vpp.read_data.</span></span><span class="sig-name descname"><span class="pre">read_conf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">conf_file</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#dict" title="(in Python v3.9)"><span class="pre">dict</span></a></span></span><a class="reference internal" href="../_modules/vpp/read_data.html#read_conf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.read_data.read_conf" title="Permalink to this definition"></a></dt>
+<dd><p>读取配置文件</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>conf_file</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – 配置文件路径</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>配置文件内容字典</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#dict" title="(in Python v3.9)">dict</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.read_data.read_id">
+<span class="sig-prename descclassname"><span class="pre">vpp.read_data.</span></span><span class="sig-name descname"><span class="pre">read_id</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id_file</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#dict" title="(in Python v3.9)"><span class="pre">dict</span></a></span></span><a class="reference internal" href="../_modules/vpp/read_data.html#read_id"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.read_data.read_id" title="Permalink to this definition"></a></dt>
+<dd><p>读取基因/转录本ID和对应内容</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>id_file</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – 基因/转录本ID和对应内容文件路径</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>基因/转录本ID和对应内容的字典</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#dict" title="(in Python v3.9)">dict</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.read_data.read_trans_info">
+<span class="sig-prename descclassname"><span class="pre">vpp.read_data.</span></span><span class="sig-name descname"><span class="pre">read_trans_info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trans_info_file</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#dict" title="(in Python v3.9)"><span class="pre">dict</span></a></span></span><a class="reference internal" href="../_modules/vpp/read_data.html#read_trans_info"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.read_data.read_trans_info" title="Permalink to this definition"></a></dt>
+<dd><p>读取基因注释信息</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>trans_info_file</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – 基因注释信息文件</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>基因注释信息字典</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#dict" title="(in Python v3.9)">dict</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.read_data.read_vcf">
+<span class="sig-prename descclassname"><span class="pre">vpp.read_data.</span></span><span class="sig-name descname"><span class="pre">read_vcf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vcf_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gender</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v2.2.2)"><span class="pre">DataFrame</span></a></span></span><a class="reference internal" href="../_modules/vpp/read_data.html#read_vcf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.read_data.read_vcf" title="Permalink to this definition"></a></dt>
+<dd><p>读取vcf中信息,格式转换,并添加性别和样本编号</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vcf_file</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – vcf文件路径</p></li>
+<li><p><strong>gender</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – 性别</p></li>
+<li><p><strong>sample</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – 样本编号</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>vcf中变异信息</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.read_data.read_vep_anno">
+<span class="sig-prename descclassname"><span class="pre">vpp.read_data.</span></span><span class="sig-name descname"><span class="pre">read_vep_anno</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vep_anno_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rename_first_file</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v2.2.2)"><span class="pre">DataFrame</span></a></span></span><a class="reference internal" href="../_modules/vpp/read_data.html#read_vep_anno"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.read_data.read_vep_anno" title="Permalink to this definition"></a></dt>
+<dd><p>读取vep注释结果</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>vep_anno_file</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – vep注释的结果文件</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>vep注释的结果</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-vpp.transform">
+<span id="vpp-transform-module"></span><h2>vpp.transform module<a class="headerlink" href="#module-vpp.transform" title="Permalink to this heading"></a></h2>
+<p>vcf格式转换, 空值vep注释/后处理默认都输出’-’</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.transform.bgianno_to_vcf_format">
+<span class="sig-prename descclassname"><span class="pre">vpp.transform.</span></span><span class="sig-name descname"><span class="pre">bgianno_to_vcf_format</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v2.2.2)"><span class="pre">DataFrame</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fasta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Fasta</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v2.2.2)"><span class="pre">DataFrame</span></a></span></span><a class="reference internal" href="../_modules/vpp/transform.html#bgianno_to_vcf_format"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.transform.bgianno_to_vcf_format" title="Permalink to this definition"></a></dt>
+<dd><p>bgianno格式转成vcf格式, 变异的染色体名称必须与fasta文件中一致</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>df</strong> (<em>pd.DataFrame</em>) – 变异信息数据框包括’#Chr’, ‘Start’, ‘Stop’, ‘Ref’, ‘Call’</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3.9/library/exceptions.html#ValueError" title="(in Python v3.9)"><strong>ValueError</strong></a> – 如果是未知的突变类型</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>变异信息数据框新增’CHROM’, ‘POS’, ‘REF’, ‘ALT’, ‘MuType’</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.transform.bgianno_to_vcf_vep_format">
+<span class="sig-prename descclassname"><span class="pre">vpp.transform.</span></span><span class="sig-name descname"><span class="pre">bgianno_to_vcf_vep_format</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v2.2.2)"><span class="pre">DataFrame</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fasta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Fasta</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v2.2.2)"><span class="pre">DataFrame</span></a></span></span><a class="reference internal" href="../_modules/vpp/transform.html#bgianno_to_vcf_vep_format"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.transform.bgianno_to_vcf_vep_format" title="Permalink to this definition"></a></dt>
+<dd><p>bgianno格式转换为vcf和vep格式</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>df</strong> (<em>pd.DataFrame</em>) – 变异信息数据框包括’#Chr’, ‘Start’, ‘Stop’, ‘Ref’, ‘Call’</p></li>
+<li><p><strong>fasta</strong> (<em>Fasta</em>) – 参考基因组fasta</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>变异信息数据框新增’CHROM’, ‘POS’, ‘REF’, ‘ALT’, ‘Uploaded_variation’, ‘MuType’</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.transform.vcf_judge_mutype">
+<span class="sig-prename descclassname"><span class="pre">vpp.transform.</span></span><span class="sig-name descname"><span class="pre">vcf_judge_mutype</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v2.2.2)"><span class="pre">DataFrame</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v2.2.2)"><span class="pre">DataFrame</span></a></span></span><a class="reference internal" href="../_modules/vpp/transform.html#vcf_judge_mutype"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.transform.vcf_judge_mutype" title="Permalink to this definition"></a></dt>
+<dd><p>vcf格式判断突变类型</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>df</strong> (<em>pd.DataFrame</em>) – 变异信息数据框包括’CHROM’, ‘POS’, ‘REF’, ‘ALT’</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3.9/library/exceptions.html#ValueError" title="(in Python v3.9)"><strong>ValueError</strong></a> – 如果是未知的突变类型</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>变异信息数据框新增’MuType’</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.transform.vcf_to_bgianno_format">
+<span class="sig-prename descclassname"><span class="pre">vpp.transform.</span></span><span class="sig-name descname"><span class="pre">vcf_to_bgianno_format</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v2.2.2)"><span class="pre">DataFrame</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v2.2.2)"><span class="pre">DataFrame</span></a></span></span><a class="reference internal" href="../_modules/vpp/transform.html#vcf_to_bgianno_format"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.transform.vcf_to_bgianno_format" title="Permalink to this definition"></a></dt>
+<dd><p>vcf格式转换为bgianno格式</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>df</strong> (<em>pd.DataFrame</em>) – 变异信息数据框包括’CHROM’, ‘POS’, ‘REF’, ‘ALT’, ‘MuType’</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>变异信息数据框新增’#Chr’, ‘Start’, ‘Stop’, ‘Ref’, ‘Call’</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.transform.vcf_to_dataframe">
+<span class="sig-prename descclassname"><span class="pre">vpp.transform.</span></span><span class="sig-name descname"><span class="pre">vcf_to_dataframe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vcf_file</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v2.2.2)"><span class="pre">DataFrame</span></a></span></span><a class="reference internal" href="../_modules/vpp/transform.html#vcf_to_dataframe"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.transform.vcf_to_dataframe" title="Permalink to this definition"></a></dt>
+<dd><p>读取vcf文件并转换为dataframe, 提取和计算变异信息</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>vcf_file</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – bgzip压缩的且有tbi索引的vcf文件(ALT必须是单等位基因)</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3.9/library/exceptions.html#ValueError" title="(in Python v3.9)"><strong>ValueError</strong></a> – 如果存在多突变碱基或ID列不为’.’</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>变异信息数据框’CHROM’, ‘POS’, ‘REF’, ‘ALT’, ‘Zygosity’, ‘AD’, ‘Depth’, ‘Alt_Depth’, ‘Ratio’, ‘PGT’, ‘PID’</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.transform.vcf_to_vep_bgianno_format">
+<span class="sig-prename descclassname"><span class="pre">vpp.transform.</span></span><span class="sig-name descname"><span class="pre">vcf_to_vep_bgianno_format</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v2.2.2)"><span class="pre">DataFrame</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v2.2.2)"><span class="pre">DataFrame</span></a></span></span><a class="reference internal" href="../_modules/vpp/transform.html#vcf_to_vep_bgianno_format"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.transform.vcf_to_vep_bgianno_format" title="Permalink to this definition"></a></dt>
+<dd><p>vcf格式转换为vep和bgianno格式</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>df</strong> (<em>pd.DataFrame</em>) – 变异信息数据框包括’CHROM’, ‘POS’, ‘REF’, ‘ALT’</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>变异信息数据框新增’Uploaded_variation’, ‘#Chr’, ‘Start’, ‘Stop’, ‘Ref’, ‘Call’, ‘MuType’</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.transform.vcf_to_vep_format">
+<span class="sig-prename descclassname"><span class="pre">vpp.transform.</span></span><span class="sig-name descname"><span class="pre">vcf_to_vep_format</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v2.2.2)"><span class="pre">DataFrame</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v2.2.2)"><span class="pre">DataFrame</span></a></span></span><a class="reference internal" href="../_modules/vpp/transform.html#vcf_to_vep_format"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.transform.vcf_to_vep_format" title="Permalink to this definition"></a></dt>
+<dd><p>vcf格式转换为vep格式</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>df</strong> (<em>pd.DataFrame</em>) – 变异信息数据框包括’CHROM’, ‘POS’, ‘REF’, ‘ALT’, ‘MuType’</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>变异信息数据框新增’Uploaded_variation’</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.transform.vep_to_vcf_bgianno_format">
+<span class="sig-prename descclassname"><span class="pre">vpp.transform.</span></span><span class="sig-name descname"><span class="pre">vep_to_vcf_bgianno_format</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v2.2.2)"><span class="pre">DataFrame</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fasta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Fasta</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v2.2.2)"><span class="pre">DataFrame</span></a></span></span><a class="reference internal" href="../_modules/vpp/transform.html#vep_to_vcf_bgianno_format"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.transform.vep_to_vcf_bgianno_format" title="Permalink to this definition"></a></dt>
+<dd><p>vep格式转换为vcf和bgianno格式</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>df</strong> (<em>pd.DataFrame</em>) – 变异信息数据框包括’Uploaded_variation’, 列内容必须是chr3_78656026_A/G类似这种格式</p></li>
+<li><p><strong>fasta</strong> (<em>Fasta</em>) – 参考基因组fasta</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>变异信息数据框新增’CHROM’, ‘POS’, ‘REF’, ‘ALT’, ‘#Chr’, ‘Start’, ‘Stop’, ‘Ref’, ‘Call’, ‘MuType’</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.transform.vep_to_vcf_format">
+<span class="sig-prename descclassname"><span class="pre">vpp.transform.</span></span><span class="sig-name descname"><span class="pre">vep_to_vcf_format</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v2.2.2)"><span class="pre">DataFrame</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fasta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Fasta</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v2.2.2)"><span class="pre">DataFrame</span></a></span></span><a class="reference internal" href="../_modules/vpp/transform.html#vep_to_vcf_format"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.transform.vep_to_vcf_format" title="Permalink to this definition"></a></dt>
+<dd><p>vep格式转成vcf格式, 变异的染色体名称必须与fasta文件中一致</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>df</strong> (<em>pd.DataFrame</em>) – 变异信息数据框包括’Uploaded_variation’, 列内容必须是chr3_78656026_A/G类似这种格式</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3.9/library/exceptions.html#ValueError" title="(in Python v3.9)"><strong>ValueError</strong></a> – 如果是未知的突变类型</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>变异信息数据框新增’CHROM’, ‘POS’, ‘REF’, ‘ALT’, ‘MuType’</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-vpp.unify">
+<span id="vpp-unify-module"></span><h2>vpp.unify module<a class="headerlink" href="#module-vpp.unify" title="Permalink to this heading"></a></h2>
+<p>改变/统一数据库中字段内容</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.unify.change_invaild_annotation">
+<span class="sig-prename descclassname"><span class="pre">vpp.unify.</span></span><span class="sig-name descname"><span class="pre">change_invaild_annotation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">annotation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/vpp/unify.html#change_invaild_annotation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.unify.change_invaild_annotation" title="Permalink to this definition"></a></dt>
+<dd><p>改变无效的annotation
+.,.,.,.,.,. =&gt; -</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>annotation</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – 数据库中字段内容</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>修正后的字段内容</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.unify.change_mutation_taster">
+<span class="sig-prename descclassname"><span class="pre">vpp.unify.</span></span><span class="sig-name descname"><span class="pre">change_mutation_taster</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">annotation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/vpp/unify.html#change_mutation_taster"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.unify.change_mutation_taster" title="Permalink to this definition"></a></dt>
+<dd><p>改变MutationTaster结果</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>annotation</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – 修改dbnsfp库中MutationTaster_pred</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>P/D/I/-</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.unify.change_polyphen2">
+<span class="sig-prename descclassname"><span class="pre">vpp.unify.</span></span><span class="sig-name descname"><span class="pre">change_polyphen2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">annotation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/vpp/unify.html#change_polyphen2"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.unify.change_polyphen2" title="Permalink to this definition"></a></dt>
+<dd><p>改变polyphen2结果</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>annotation</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – 修改dbnsfp库中Polyphen2_*_pred</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>P/D/I/-</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.unify.change_sift">
+<span class="sig-prename descclassname"><span class="pre">vpp.unify.</span></span><span class="sig-name descname"><span class="pre">change_sift</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">annotation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/vpp/unify.html#change_sift"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.unify.change_sift" title="Permalink to this definition"></a></dt>
+<dd><p>改变sift结果</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>annotation</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – 修改dbnsfp库中SIFT_pred</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>P/D/I/-</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.unify.get_spliceai_pred">
+<span class="sig-prename descclassname"><span class="pre">vpp.unify.</span></span><span class="sig-name descname"><span class="pre">get_spliceai_pred</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spliceai</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/functions.html#float" title="(in Python v3.9)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/vpp/unify.html#get_spliceai_pred"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.unify.get_spliceai_pred" title="Permalink to this definition"></a></dt>
+<dd><p>获取spliceai预测结果</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>spliceai</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – spliceai预测结果, ACAT1|0.00|0.00|0.01|0.00|-44|17|18|9</p></li>
+<li><p><strong>threshold</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/functions.html#float" title="(in Python v3.9)"><em>float</em></a>) – 有害阈值</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>P/D/-</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)">str</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-vpp.utils">
+<span id="vpp-utils-module"></span><h2>vpp.utils module<a class="headerlink" href="#module-vpp.utils" title="Permalink to this heading"></a></h2>
+<p>VEP注释后处理</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.utils.header_rename">
+<span class="sig-prename descclassname"><span class="pre">vpp.utils.</span></span><span class="sig-name descname"><span class="pre">header_rename</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vpp/utils.html#header_rename"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.utils.header_rename" title="Permalink to this definition"></a></dt>
+<dd><p>表头映射</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>args</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#dict" title="(in Python v3.9)"><em>dict</em></a><em>|</em><a class="reference external" href="https://docs.python.org/3.9/library/argparse.html#argparse.Namespace" title="(in Python v3.9)"><em>argparse.Namespace</em></a>) – 输入参数</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.utils.is_mitochondria">
+<span class="sig-prename descclassname"><span class="pre">vpp.utils.</span></span><span class="sig-name descname"><span class="pre">is_mitochondria</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">location</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.9/library/functions.html#bool" title="(in Python v3.9)"><span class="pre">bool</span></a></span></span><a class="reference internal" href="../_modules/vpp/utils.html#is_mitochondria"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.utils.is_mitochondria" title="Permalink to this definition"></a></dt>
+<dd><p>是否是线粒体变异</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>location</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – 位置</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True|False</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.9/library/functions.html#bool" title="(in Python v3.9)">bool</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.utils.process_annotation">
+<span class="sig-prename descclassname"><span class="pre">vpp.utils.</span></span><span class="sig-name descname"><span class="pre">process_annotation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fasta_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id_symbol_dic</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trans_info_dic</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id_inheritance_dic</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exon_num_dic</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">conf_dic</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dic</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#dict" title="(in Python v3.9)"><span class="pre">dict</span></a></span></span><a class="reference internal" href="../_modules/vpp/utils.html#process_annotation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.utils.process_annotation" title="Permalink to this definition"></a></dt>
+<dd><p>注释结果处理</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>fasta_path</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#str" title="(in Python v3.9)"><em>str</em></a>) – 参考基因组fasta文件路径</p></li>
+<li><p><strong>id_symbol_dic</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#dict" title="(in Python v3.9)"><em>dict</em></a>) – 基因ID到基因名称的映射</p></li>
+<li><p><strong>trans_info_dic</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#dict" title="(in Python v3.9)"><em>dict</em></a>) – 转录本信息字典</p></li>
+<li><p><strong>id_inheritance_dic</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#dict" title="(in Python v3.9)"><em>dict</em></a>) – 基因ID到遗传模式的映射</p></li>
+<li><p><strong>exon_num_dic</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#dict" title="(in Python v3.9)"><em>dict</em></a>) – 转录本exon数目字典</p></li>
+<li><p><strong>conf_dic</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#dict" title="(in Python v3.9)"><em>dict</em></a>) – 配置文件字典</p></li>
+<li><p><strong>dic</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#dict" title="(in Python v3.9)"><em>dict</em></a>) – 变异注释信息字典</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>每条变异的注释结果字典</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#dict" title="(in Python v3.9)">dict</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.utils.process_mitochondria">
+<span class="sig-prename descclassname"><span class="pre">vpp.utils.</span></span><span class="sig-name descname"><span class="pre">process_mitochondria</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dic</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#dict" title="(in Python v3.9)"><span class="pre">dict</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">id_symbol_dic</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#dict" title="(in Python v3.9)"><span class="pre">dict</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#dict" title="(in Python v3.9)"><span class="pre">dict</span></a></span></span><a class="reference internal" href="../_modules/vpp/utils.html#process_mitochondria"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.utils.process_mitochondria" title="Permalink to this definition"></a></dt>
+<dd><p>线粒体HGVS</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dic</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#dict" title="(in Python v3.9)"><em>dict</em></a>) – 变异信息字典</p></li>
+<li><p><strong>id_symbol_dic</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#dict" title="(in Python v3.9)"><em>dict</em></a>) – 基因ID到基因名称的映射</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>变异的注释结果字典</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#dict" title="(in Python v3.9)">dict</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vpp.utils.run">
+<span class="sig-prename descclassname"><span class="pre">vpp.utils.</span></span><span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vpp/utils.html#run"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vpp.utils.run" title="Permalink to this definition"></a></dt>
+<dd><p>变异注释/处理</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>args</strong> (<a class="reference external" href="https://docs.python.org/3.9/library/stdtypes.html#dict" title="(in Python v3.9)"><em>dict</em></a><em>|</em><a class="reference external" href="https://docs.python.org/3.9/library/argparse.html#argparse.Namespace" title="(in Python v3.9)"><em>argparse.Namespace</em></a>) – 输入参数</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-vpp">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-vpp" title="Permalink to this heading"></a></h2>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="modules.html" class="btn btn-neutral float-left" title="vpp" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, fangzhonghai.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

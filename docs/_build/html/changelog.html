@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Changelog &mdash; vep_post_processing unknown documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b76e3c8a" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js?v=680b02e7"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=4825356b"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="vpp" href="api/modules.html" />
+    <link rel="prev" title="Contributors" href="authors.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            vep_post_processing
+          </a>
+              <div class="version">
+                unknown
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="readme.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributions &amp; Help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="authors.html">Authors</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#version-0-1-development">Version 0.1 (development)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#v0-3-4-2024-07-31">v0.3.4 (2024-07-31)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#fix">Fix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#refactor">Refactor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#perf">Perf</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#v0-3-3-2024-05-08">v0.3.3 (2024-05-08)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">Fix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">Perf</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#v0-3-2-2024-04-27">v0.3.2 (2024-04-27)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id3">Fix</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#v0-3-1-2024-04-21">v0.3.1 (2024-04-21)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id4">Fix</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#v0-3-0-2024-04-21">v0.3.0 (2024-04-21)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#feat">Feat</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#v0-2-7-2024-04-19">v0.2.7 (2024-04-19)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id5">Fix</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#v0-2-6-2024-04-18">v0.2.6 (2024-04-18)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id6">Fix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">Perf</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#v0-2-5-2024-04-07">v0.2.5 (2024-04-07)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id8">Fix</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#v0-2-4-2024-04-06">v0.2.4 (2024-04-06)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id9">Fix</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#v0-2-3-2024-04-06">v0.2.3 (2024-04-06)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id10">Fix</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#v0-2-2-2024-04-06">v0.2.2 (2024-04-06)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id11">Fix</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#v0-2-1-2024-04-05">v0.2.1 (2024-04-05)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id12">Fix</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#v0-2-0-2024-04-05">v0.2.0 (2024-04-05)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id13">Feat</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#v0-1-0-2024-04-02">v0.1.0 (2024-04-02)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id14">Feat</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api/modules.html">Module Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">vep_post_processing</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Changelog</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/changelog.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="changelog">
+<h1>Changelog<a class="headerlink" href="#changelog" title="Permalink to this heading"></a></h1>
+<section id="version-0-1-development">
+<h2>Version 0.1 (development)<a class="headerlink" href="#version-0-1-development" title="Permalink to this heading"></a></h2>
+<ul class="simple">
+<li><p>Feature A added</p></li>
+<li><p>FIX: nasty bug #1729 fixed</p></li>
+<li><p>add your changes here!</p></li>
+</ul>
+</section>
+<section id="v0-3-4-2024-07-31">
+<h2>v0.3.4 (2024-07-31)<a class="headerlink" href="#v0-3-4-2024-07-31" title="Permalink to this heading"></a></h2>
+<section id="fix">
+<h3>Fix<a class="headerlink" href="#fix" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p>mistake ‘’ replace to ‘-’</p></li>
+<li><p>add Zygosity when GT is 0/0</p></li>
+</ul>
+</section>
+<section id="refactor">
+<h3>Refactor<a class="headerlink" href="#refactor" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p>:wrench: update id symbol</p></li>
+</ul>
+</section>
+<section id="perf">
+<h3>Perf<a class="headerlink" href="#perf" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p>:bento: process_gff when no chrom input</p></li>
+<li><p>:zap: fit vcf without variants</p></li>
+</ul>
+</section>
+</section>
+<section id="v0-3-3-2024-05-08">
+<h2>v0.3.3 (2024-05-08)<a class="headerlink" href="#v0-3-3-2024-05-08" title="Permalink to this heading"></a></h2>
+<section id="id1">
+<h3>Fix<a class="headerlink" href="#id1" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p>fillna(0) when ratio is nan</p></li>
+</ul>
+</section>
+<section id="id2">
+<h3>Perf<a class="headerlink" href="#id2" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p>add vep anno</p></li>
+<li><p>add build VPP config</p></li>
+<li><p>add make config</p></li>
+</ul>
+</section>
+</section>
+<section id="v0-3-2-2024-04-27">
+<h2>v0.3.2 (2024-04-27)<a class="headerlink" href="#v0-3-2-2024-04-27" title="Permalink to this heading"></a></h2>
+<section id="id3">
+<h3>Fix<a class="headerlink" href="#id3" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p>perfect transcript filter</p></li>
+</ul>
+</section>
+</section>
+<section id="v0-3-1-2024-04-21">
+<h2>v0.3.1 (2024-04-21)<a class="headerlink" href="#v0-3-1-2024-04-21" title="Permalink to this heading"></a></h2>
+<section id="id4">
+<h3>Fix<a class="headerlink" href="#id4" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p>fix mitochondria HGVSc</p></li>
+</ul>
+</section>
+</section>
+<section id="v0-3-0-2024-04-21">
+<h2>v0.3.0 (2024-04-21)<a class="headerlink" href="#v0-3-0-2024-04-21" title="Permalink to this heading"></a></h2>
+<section id="feat">
+<h3>Feat<a class="headerlink" href="#feat" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p>support mitochondria</p></li>
+</ul>
+</section>
+</section>
+<section id="v0-2-7-2024-04-19">
+<h2>v0.2.7 (2024-04-19)<a class="headerlink" href="#v0-2-7-2024-04-19" title="Permalink to this heading"></a></h2>
+<section id="id5">
+<h3>Fix<a class="headerlink" href="#id5" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p>flexible config and cal max af</p></li>
+</ul>
+</section>
+</section>
+<section id="v0-2-6-2024-04-18">
+<h2>v0.2.6 (2024-04-18)<a class="headerlink" href="#v0-2-6-2024-04-18" title="Permalink to this heading"></a></h2>
+<section id="id6">
+<h3>Fix<a class="headerlink" href="#id6" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p>add anno exon num</p></li>
+</ul>
+</section>
+<section id="id7">
+<h3>Perf<a class="headerlink" href="#id7" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p>improves performance</p></li>
+</ul>
+</section>
+</section>
+<section id="v0-2-5-2024-04-07">
+<h2>v0.2.5 (2024-04-07)<a class="headerlink" href="#v0-2-5-2024-04-07" title="Permalink to this heading"></a></h2>
+<section id="id8">
+<h3>Fix<a class="headerlink" href="#id8" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p>check vcf ID column and add more clear code annotation</p></li>
+</ul>
+</section>
+</section>
+<section id="v0-2-4-2024-04-06">
+<h2>v0.2.4 (2024-04-06)<a class="headerlink" href="#v0-2-4-2024-04-06" title="Permalink to this heading"></a></h2>
+<section id="id9">
+<h3>Fix<a class="headerlink" href="#id9" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p>use clear header</p></li>
+</ul>
+</section>
+</section>
+<section id="v0-2-3-2024-04-06">
+<h2>v0.2.3 (2024-04-06)<a class="headerlink" href="#v0-2-3-2024-04-06" title="Permalink to this heading"></a></h2>
+<section id="id10">
+<h3>Fix<a class="headerlink" href="#id10" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p>fix generator has no len()</p></li>
+</ul>
+</section>
+</section>
+<section id="v0-2-2-2024-04-06">
+<h2>v0.2.2 (2024-04-06)<a class="headerlink" href="#v0-2-2-2024-04-06" title="Permalink to this heading"></a></h2>
+<section id="id11">
+<h3>Fix<a class="headerlink" href="#id11" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p>get vcf info compatible nbs</p></li>
+</ul>
+</section>
+</section>
+<section id="v0-2-1-2024-04-05">
+<h2>v0.2.1 (2024-04-05)<a class="headerlink" href="#v0-2-1-2024-04-05" title="Permalink to this heading"></a></h2>
+<section id="id12">
+<h3>Fix<a class="headerlink" href="#id12" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p>fix header error</p></li>
+</ul>
+</section>
+</section>
+<section id="v0-2-0-2024-04-05">
+<h2>v0.2.0 (2024-04-05)<a class="headerlink" href="#v0-2-0-2024-04-05" title="Permalink to this heading"></a></h2>
+<section id="id13">
+<h3>Feat<a class="headerlink" href="#id13" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p>more robust</p></li>
+</ul>
+</section>
+</section>
+<section id="v0-1-0-2024-04-02">
+<h2>v0.1.0 (2024-04-02)<a class="headerlink" href="#v0-1-0-2024-04-02" title="Permalink to this heading"></a></h2>
+<section id="id14">
+<h3>Feat<a class="headerlink" href="#id14" title="Permalink to this heading"></a></h3>
+<ul class="simple">
+<li><p>module refactor complete</p></li>
+<li><p>vcf-vep-bgianno format transform</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="authors.html" class="btn btn-neutral float-left" title="Contributors" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="api/modules.html" class="btn btn-neutral float-right" title="vpp" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, fangzhonghai.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

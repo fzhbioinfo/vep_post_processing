@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vpp.hgvs &mdash; vep_post_processing unknown documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b76e3c8a" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=19f00094" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=680b02e7"></script>
+        <script src="../../_static/doctools.js?v=888ff710"></script>
+        <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            vep_post_processing
+          </a>
+              <div class="version">
+                unknown
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributions &amp; Help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../authors.html">Authors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/modules.html">Module Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">vep_post_processing</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">vpp.hgvs</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for vpp.hgvs</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;HGVS处理</span>
+<span class="sd">&quot;&quot;&quot;</span>
+<span class="n">Amino_Acid_Abbr</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;Ala&#39;</span><span class="p">:</span> <span class="s1">&#39;A&#39;</span><span class="p">,</span> <span class="s1">&#39;Cys&#39;</span><span class="p">:</span> <span class="s1">&#39;C&#39;</span><span class="p">,</span> <span class="s1">&#39;Asp&#39;</span><span class="p">:</span> <span class="s1">&#39;D&#39;</span><span class="p">,</span> <span class="s1">&#39;Glu&#39;</span><span class="p">:</span> <span class="s1">&#39;E&#39;</span><span class="p">,</span> <span class="s1">&#39;Phe&#39;</span><span class="p">:</span> <span class="s1">&#39;F&#39;</span><span class="p">,</span> <span class="s1">&#39;Gly&#39;</span><span class="p">:</span> <span class="s1">&#39;G&#39;</span><span class="p">,</span> <span class="s1">&#39;His&#39;</span><span class="p">:</span> <span class="s1">&#39;H&#39;</span><span class="p">,</span> <span class="s1">&#39;Ile&#39;</span><span class="p">:</span> <span class="s1">&#39;I&#39;</span><span class="p">,</span> <span class="s1">&#39;Lys&#39;</span><span class="p">:</span> <span class="s1">&#39;K&#39;</span><span class="p">,</span> <span class="s1">&#39;Leu&#39;</span><span class="p">:</span> <span class="s1">&#39;L&#39;</span><span class="p">,</span>
+                   <span class="s1">&#39;Met&#39;</span><span class="p">:</span> <span class="s1">&#39;M&#39;</span><span class="p">,</span> <span class="s1">&#39;Asn&#39;</span><span class="p">:</span> <span class="s1">&#39;N&#39;</span><span class="p">,</span> <span class="s1">&#39;Pro&#39;</span><span class="p">:</span> <span class="s1">&#39;P&#39;</span><span class="p">,</span> <span class="s1">&#39;Gln&#39;</span><span class="p">:</span> <span class="s1">&#39;Q&#39;</span><span class="p">,</span> <span class="s1">&#39;Arg&#39;</span><span class="p">:</span> <span class="s1">&#39;R&#39;</span><span class="p">,</span> <span class="s1">&#39;Ser&#39;</span><span class="p">:</span> <span class="s1">&#39;S&#39;</span><span class="p">,</span> <span class="s1">&#39;Thr&#39;</span><span class="p">:</span> <span class="s1">&#39;T&#39;</span><span class="p">,</span> <span class="s1">&#39;Sec&#39;</span><span class="p">:</span> <span class="s1">&#39;U&#39;</span><span class="p">,</span> <span class="s1">&#39;Val&#39;</span><span class="p">:</span> <span class="s1">&#39;V&#39;</span><span class="p">,</span> <span class="s1">&#39;Trp&#39;</span><span class="p">:</span> <span class="s1">&#39;W&#39;</span><span class="p">,</span>
+                   <span class="s1">&#39;Tyr&#39;</span><span class="p">:</span> <span class="s1">&#39;Y&#39;</span><span class="p">,</span> <span class="s1">&#39;Ter&#39;</span><span class="p">:</span> <span class="s1">&#39;*&#39;</span><span class="p">}</span>
+
+
+<span class="n">Complement</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;A&#39;</span><span class="p">:</span> <span class="s1">&#39;T&#39;</span><span class="p">,</span> <span class="s1">&#39;C&#39;</span><span class="p">:</span> <span class="s1">&#39;G&#39;</span><span class="p">,</span> <span class="s1">&#39;G&#39;</span><span class="p">:</span> <span class="s1">&#39;C&#39;</span><span class="p">,</span> <span class="s1">&#39;T&#39;</span><span class="p">:</span> <span class="s1">&#39;A&#39;</span><span class="p">,</span>
+              <span class="s1">&#39;a&#39;</span><span class="p">:</span> <span class="s1">&#39;T&#39;</span><span class="p">,</span> <span class="s1">&#39;c&#39;</span><span class="p">:</span> <span class="s1">&#39;G&#39;</span><span class="p">,</span> <span class="s1">&#39;g&#39;</span><span class="p">:</span> <span class="s1">&#39;C&#39;</span><span class="p">,</span> <span class="s1">&#39;t&#39;</span><span class="p">:</span> <span class="s1">&#39;A&#39;</span><span class="p">}</span>
+
+
+<div class="viewcode-block" id="three_letter_aa_to_one"><a class="viewcode-back" href="../../api/vpp.html#vpp.hgvs.three_letter_aa_to_one">[docs]</a><span class="k">def</span> <span class="nf">three_letter_aa_to_one</span><span class="p">(</span><span class="n">phgvs</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;phgvs三个字母转为一字母</span>
+
+<span class="sd">    :param phgvs: pHGVS3, p.Ser218Ter</span>
+<span class="sd">    :type phgvs: str</span>
+<span class="sd">    :return: pHGVS1, p.S218*</span>
+<span class="sd">    :rtype: str</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">phgvs</span> <span class="o">==</span> <span class="s1">&#39;-&#39;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s1">&#39;-&#39;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">Amino_Acid_Abbr</span> <span class="k">if</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">phgvs</span><span class="p">]:</span>
+            <span class="n">phgvs</span> <span class="o">=</span> <span class="n">phgvs</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="n">Amino_Acid_Abbr</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">phgvs</span></div>
+
+
+<div class="viewcode-block" id="reverse_complement"><a class="viewcode-back" href="../../api/vpp.html#vpp.hgvs.reverse_complement">[docs]</a><span class="k">def</span> <span class="nf">reverse_complement</span><span class="p">(</span><span class="n">dna</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;DNA序列反向互补</span>
+
+<span class="sd">    :param dna: dna序列</span>
+<span class="sd">    :type dna: str</span>
+<span class="sd">    :return: 反向互补序列</span>
+<span class="sd">    :rtype: str</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">dna</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="n">dna</span><span class="o">.</span><span class="n">maketrans</span><span class="p">(</span><span class="s1">&#39;ATCG&#39;</span><span class="p">,</span> <span class="s1">&#39;TAGC&#39;</span><span class="p">))[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="get_hgvs"><a class="viewcode-back" href="../../api/vpp.html#vpp.hgvs.get_hgvs">[docs]</a><span class="k">def</span> <span class="nf">get_hgvs</span><span class="p">(</span><span class="n">hgvs</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;hgvs前缀和后缀提取</span>
+
+<span class="sd">    :param hgvs: VEP HGVSc/HGVSp</span>
+<span class="sd">    :type hgvs: str</span>
+<span class="sd">    :return: hgvs前缀和后缀</span>
+<span class="sd">    :rtype: tuple</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">hgvs</span> <span class="o">==</span> <span class="s1">&#39;-&#39;</span><span class="p">:</span>
+        <span class="n">hgvs_prefix</span><span class="p">,</span> <span class="n">hgvs_suffix</span> <span class="o">=</span> <span class="s1">&#39;-&#39;</span><span class="p">,</span> <span class="s1">&#39;-&#39;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">hgvs_prefix</span><span class="p">,</span> <span class="n">hgvs_suffix</span> <span class="o">=</span> <span class="n">hgvs</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;:&#39;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">hgvs_prefix</span><span class="p">,</span> <span class="n">hgvs_suffix</span></div>
+
+
+<div class="viewcode-block" id="get_mutation_name"><a class="viewcode-back" href="../../api/vpp.html#vpp.hgvs.get_mutation_name">[docs]</a><span class="k">def</span> <span class="nf">get_mutation_name</span><span class="p">(</span><span class="n">transcript</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">gene</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">chgvs</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">phgvs</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;突变名称提取</span>
+
+<span class="sd">    :param transcript: 转录本</span>
+<span class="sd">    :type transcript: str</span>
+<span class="sd">    :param gene: 基因名称</span>
+<span class="sd">    :type gene: str</span>
+<span class="sd">    :param chgvs: cHGVS</span>
+<span class="sd">    :type chgvs: str</span>
+<span class="sd">    :param phgvs: pHGVS</span>
+<span class="sd">    :type phgvs: str</span>
+<span class="sd">    :return: 突变名称</span>
+<span class="sd">    :rtype: str</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">transcript</span> <span class="o">!=</span> <span class="s1">&#39;-&#39;</span> <span class="ow">and</span> <span class="n">gene</span> <span class="o">!=</span> <span class="s1">&#39;-&#39;</span> <span class="ow">and</span> <span class="n">chgvs</span> <span class="o">!=</span> <span class="s1">&#39;-&#39;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">phgvs</span> <span class="o">!=</span> <span class="s1">&#39;-&#39;</span><span class="p">:</span>
+            <span class="n">mutation_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">transcript</span><span class="si">}</span><span class="s1">(</span><span class="si">{</span><span class="n">gene</span><span class="si">}</span><span class="s1">): </span><span class="si">{</span><span class="n">chgvs</span><span class="si">}</span><span class="s1"> (</span><span class="si">{</span><span class="n">phgvs</span><span class="si">}</span><span class="s1">)&#39;</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">mutation_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">transcript</span><span class="si">}</span><span class="s1">(</span><span class="si">{</span><span class="n">gene</span><span class="si">}</span><span class="s1">): </span><span class="si">{</span><span class="n">chgvs</span><span class="si">}</span><span class="s1">&#39;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">mutation_name</span> <span class="o">=</span> <span class="s1">&#39;-&#39;</span>
+    <span class="k">return</span> <span class="n">mutation_name</span></div>
+
+
+<div class="viewcode-block" id="chgvs_corrected"><a class="viewcode-back" href="../../api/vpp.html#vpp.hgvs.chgvs_corrected">[docs]</a><span class="k">def</span> <span class="nf">chgvs_corrected</span><span class="p">(</span><span class="n">hgvs</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">given_ref</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">used_ref</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;转录本与参考序列差异的chgvs修正</span>
+
+<span class="sd">    :param hgvs: cHGVS</span>
+<span class="sd">    :type hgvs: str</span>
+<span class="sd">    :param given_ref: 提供的REF, VEP GIVEN_REF</span>
+<span class="sd">    :type given_ref: str</span>
+<span class="sd">    :param used_ref: 使用的REF, VEP USED_REF</span>
+<span class="sd">    :type used_ref: str</span>
+<span class="sd">    :return: 修正后的cHGVS</span>
+<span class="sd">    :rtype: str</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">used_ref</span> <span class="o">!=</span> <span class="n">given_ref</span> <span class="ow">and</span> <span class="n">used_ref</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;A&#39;</span><span class="p">,</span> <span class="s1">&#39;T&#39;</span><span class="p">,</span> <span class="s1">&#39;C&#39;</span><span class="p">,</span> <span class="s1">&#39;G&#39;</span><span class="p">]</span> <span class="ow">and</span> <span class="n">given_ref</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;A&#39;</span><span class="p">,</span> <span class="s1">&#39;T&#39;</span><span class="p">,</span> <span class="s1">&#39;C&#39;</span><span class="p">,</span> <span class="s1">&#39;G&#39;</span><span class="p">]</span> <span class="ow">and</span> <span class="n">hgvs</span> <span class="o">!=</span> <span class="s1">&#39;-&#39;</span><span class="p">:</span>
+        <span class="n">change</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">given_ref</span><span class="si">}</span><span class="s1">&gt;</span><span class="si">{</span><span class="n">used_ref</span><span class="si">}</span><span class="s1">&#39;</span>
+        <span class="k">if</span> <span class="n">change</span> <span class="ow">in</span> <span class="n">hgvs</span><span class="p">:</span>
+            <span class="n">hgvs</span> <span class="o">=</span> <span class="n">hgvs</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">change</span><span class="p">,</span> <span class="s1">&#39;=&#39;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">hgvs</span> <span class="o">=</span> <span class="n">hgvs</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">Complement</span><span class="p">[</span><span class="n">given_ref</span><span class="p">]</span><span class="si">}</span><span class="s1">&gt;</span><span class="si">{</span><span class="n">Complement</span><span class="p">[</span><span class="n">used_ref</span><span class="p">]</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="s1">&#39;=&#39;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">hgvs</span></div>
+
+
+<div class="viewcode-block" id="get_updown_stream_chgvs"><a class="viewcode-back" href="../../api/vpp.html#vpp.hgvs.get_updown_stream_chgvs">[docs]</a><span class="k">def</span> <span class="nf">get_updown_stream_chgvs</span><span class="p">(</span><span class="n">transcript</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">hgvs</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">consequence</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">cds_start</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">cds_end</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">strand</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">variant_class</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">location</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">ref</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">alt</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;分析上游/下游变异的chgvs</span>
+
+<span class="sd">    :param transcript: 转录本</span>
+<span class="sd">    :type transcript: str</span>
+<span class="sd">    :param hgvs: cHGVS</span>
+<span class="sd">    :type hgvs: str</span>
+<span class="sd">    :param consequence: VEP Consequence</span>
+<span class="sd">    :type consequence: str</span>
+<span class="sd">    :param cds_start: cds/exon起始坐标</span>
+<span class="sd">    :type cds_start: str</span>
+<span class="sd">    :param cds_end: cds/exon终止坐标</span>
+<span class="sd">    :type cds_end: str</span>
+<span class="sd">    :param strand: VEP STRAND</span>
+<span class="sd">    :type strand: str</span>
+<span class="sd">    :param variant_class: VEP VARIANT_CLASS</span>
+<span class="sd">    :type variant_class: str</span>
+<span class="sd">    :param location: VEP Location</span>
+<span class="sd">    :type location: str</span>
+<span class="sd">    :param ref: VEP REF_ALLELE</span>
+<span class="sd">    :type ref: str</span>
+<span class="sd">    :param alt: VEP Allele</span>
+<span class="sd">    :type alt: str</span>
+<span class="sd">    :return: cHGVS</span>
+<span class="sd">    :rtype: str</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="s1">&#39;stream&#39;</span> <span class="ow">in</span> <span class="n">consequence</span> <span class="ow">and</span> <span class="n">transcript</span> <span class="o">!=</span> <span class="s1">&#39;-&#39;</span> <span class="ow">and</span> <span class="n">hgvs</span> <span class="o">==</span> <span class="s1">&#39;-&#39;</span> <span class="ow">and</span> <span class="n">cds_start</span> <span class="o">!=</span> <span class="s1">&#39;-&#39;</span> <span class="ow">and</span> <span class="n">strand</span> <span class="o">!=</span> <span class="s1">&#39;-&#39;</span><span class="p">:</span>
+        <span class="n">rna</span> <span class="o">=</span> <span class="s1">&#39;c&#39;</span> <span class="k">if</span> <span class="n">transcript</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;NM_&#39;</span><span class="p">)</span> <span class="k">else</span> <span class="s1">&#39;n&#39;</span>
+        <span class="n">pos</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">location</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;:&#39;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;-&#39;</span><span class="p">)]</span>
+        <span class="n">cds_start</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">cds_start</span><span class="p">)</span>
+        <span class="n">cds_end</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">cds_end</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">strand</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;1&#39;</span><span class="p">,</span> <span class="s1">&#39;+&#39;</span><span class="p">]:</span>
+            <span class="k">if</span> <span class="s1">&#39;upstream&#39;</span> <span class="ow">in</span> <span class="n">consequence</span><span class="p">:</span>
+                <span class="n">prefix</span> <span class="o">=</span> <span class="s1">&#39;-&#39;</span>
+                <span class="n">distance</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">prefix</span><span class="si">}{</span><span class="n">cds_start</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">i</span><span class="si">}</span><span class="s1">&#39;</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">pos</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">prefix</span> <span class="o">=</span> <span class="s1">&#39;*&#39;</span>
+                <span class="n">distance</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">prefix</span><span class="si">}{</span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">cds_end</span><span class="si">}</span><span class="s1">&#39;</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">pos</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s1">&#39;upstream&#39;</span> <span class="ow">in</span> <span class="n">consequence</span><span class="p">:</span>
+                <span class="n">prefix</span> <span class="o">=</span> <span class="s1">&#39;-&#39;</span>
+                <span class="n">distance</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">prefix</span><span class="si">}{</span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">cds_end</span><span class="si">}</span><span class="s1">&#39;</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">pos</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">prefix</span> <span class="o">=</span> <span class="s1">&#39;*&#39;</span>
+                <span class="n">distance</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">prefix</span><span class="si">}{</span><span class="n">cds_start</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">i</span><span class="si">}</span><span class="s1">&#39;</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">pos</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">variant_class</span> <span class="o">==</span> <span class="s1">&#39;SNV&#39;</span><span class="p">:</span>
+            <span class="n">hgvs</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">rna</span><span class="si">}</span><span class="s1">.</span><span class="si">{</span><span class="n">distance</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}{</span><span class="n">ref</span><span class="si">}</span><span class="s1">&gt;</span><span class="si">{</span><span class="n">alt</span><span class="si">}</span><span class="s1">&#39;</span> <span class="k">if</span> <span class="n">strand</span> <span class="o">==</span> <span class="s1">&#39;1&#39;</span> <span class="k">else</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">rna</span><span class="si">}</span><span class="s1">.</span><span class="si">{</span><span class="n">distance</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}{</span><span class="n">Complement</span><span class="p">[</span><span class="n">ref</span><span class="p">]</span><span class="si">}</span><span class="s1">&gt;</span><span class="si">{</span><span class="n">Complement</span><span class="p">[</span><span class="n">alt</span><span class="p">]</span><span class="si">}</span><span class="s1">&#39;</span>
+        <span class="k">elif</span> <span class="n">variant_class</span> <span class="o">==</span> <span class="s1">&#39;deletion&#39;</span><span class="p">:</span>
+            <span class="n">hgvs</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">rna</span><span class="si">}</span><span class="s1">.</span><span class="si">{</span><span class="s2">&quot;_&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">distance</span><span class="p">)</span><span class="si">}</span><span class="s1">del&#39;</span>
+        <span class="k">elif</span> <span class="n">variant_class</span> <span class="o">==</span> <span class="s1">&#39;insertion&#39;</span><span class="p">:</span>
+            <span class="n">hgvs</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">rna</span><span class="si">}</span><span class="s1">.</span><span class="si">{</span><span class="s2">&quot;_&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">distance</span><span class="p">)</span><span class="si">}</span><span class="s1">ins</span><span class="si">{</span><span class="n">alt</span><span class="si">}</span><span class="s1">&#39;</span> <span class="k">if</span> <span class="n">strand</span> <span class="o">==</span> <span class="s1">&#39;1&#39;</span> <span class="k">else</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">rna</span><span class="si">}</span><span class="s1">.</span><span class="si">{</span><span class="s2">&quot;_&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">distance</span><span class="p">)</span><span class="si">}</span><span class="s1">ins</span><span class="si">{</span><span class="n">reverse_complement</span><span class="p">(</span><span class="n">alt</span><span class="p">)</span><span class="si">}</span><span class="s1">&#39;</span>
+        <span class="k">elif</span> <span class="n">variant_class</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;indel&#39;</span><span class="p">,</span> <span class="s1">&#39;substitution&#39;</span><span class="p">]:</span>
+            <span class="n">hgvs</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">rna</span><span class="si">}</span><span class="s1">.</span><span class="si">{</span><span class="s2">&quot;_&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">distance</span><span class="p">)</span><span class="si">}</span><span class="s1">delins</span><span class="si">{</span><span class="n">alt</span><span class="si">}</span><span class="s1">&#39;</span> <span class="k">if</span> <span class="n">strand</span> <span class="o">==</span> <span class="s1">&#39;1&#39;</span> <span class="k">else</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">rna</span><span class="si">}</span><span class="s1">.</span><span class="si">{</span><span class="s2">&quot;_&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">distance</span><span class="p">)</span><span class="si">}</span><span class="s1">delins</span><span class="si">{</span><span class="n">reverse_complement</span><span class="p">(</span><span class="n">alt</span><span class="p">)</span><span class="si">}</span><span class="s1">&#39;</span>
+    <span class="k">return</span> <span class="n">hgvs</span></div>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, fangzhonghai.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

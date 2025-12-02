@@ -1,0 +1,69 @@
+vpp package
+===========
+
+Submodules
+----------
+
+vpp.hgvs module
+---------------
+
+.. automodule:: vpp.hgvs
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+vpp.mapping module
+------------------
+
+.. automodule:: vpp.mapping
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+vpp.process module
+------------------
+
+.. automodule:: vpp.process
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+vpp.read\_data module
+---------------------
+
+.. automodule:: vpp.read_data
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+vpp.transform module
+--------------------
+
+.. automodule:: vpp.transform
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+vpp.unify module
+----------------
+
+.. automodule:: vpp.unify
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+vpp.utils module
+----------------
+
+.. automodule:: vpp.utils
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+Module contents
+---------------
+
+.. automodule:: vpp
+   :members:
+   :undoc-members:
+   :show-inheritance:

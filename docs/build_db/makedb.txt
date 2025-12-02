@@ -1,0 +1,237 @@
+############################################################### FuncRegion ###################################################################
+# 下载
+wget -c https://ftp.ncbi.nlm.nih.gov/genomes/refseq/vertebrate_mammalian/Homo_sapiens/all_assembly_versions/GCF_000001405.25_GRCh37.p13/GCF_000001405.25_GRCh37.p13_genomic.gff.gz
+wget -c https://ftp.ncbi.nlm.nih.gov/genomes/refseq/vertebrate_mammalian/Homo_sapiens/annotation_releases/110/GCF_000001405.40_GRCh38.p14/GCF_000001405.40_GRCh38.p14_genomic.gff.gz
+# 排序(1 base)
+zgrep -v ^# GCF_000001405.25_GRCh37.p13_genomic.gff.gz|sort -k 1,1 -k 4,4n -k 5,5n -t$'\t'|bgzip -f > GCF_000001405.25_GRCh37.p13_genomic.gff.sort.gz
+tabix -p gff GCF_000001405.25_GRCh37.p13_genomic.gff.sort.gz    
+zgrep -v ^# GCF_000001405.40_GRCh38.p14_genomic.gff.gz|sort -k 1,1 -k 4,4n -k 5,5n -t$'\t'|bgzip -f > GCF_000001405.40_GRCh38.p14_genomic.gff.sort.gz
+tabix -p gff GCF_000001405.40_GRCh38.p14_genomic.gff.sort.gz 
+# 提取gff信息,细节逻辑参考脚本(1 base)
+python3 process_gff.py GCF_000001405.25_GRCh37.p13_genomic.gff.sort.gz GCF_000001405.25_GRCh37.p13_genomic.gff.tsv
+python3 process_gff.py GCF_000001405.40_GRCh38.p14_genomic.gff.sort.gz GCF_000001405.40_GRCh38.p14_genomic.gff.tsv
+# 转录本列表
+grep -v chromosome GCF_000001405.25_GRCh37.p13_genomic.gff.tsv|cut -f1,4|sort -k 1,1V|uniq > GCF_000001405.25_GRCh37.p13_genomic.gff.trans.list
+grep -v chromosome GCF_000001405.40_GRCh38.p14_genomic.gff.tsv|cut -f1,4|sort -k 1,1V|uniq > GCF_000001405.40_GRCh38.p14_genomic.gff.trans.list
+# 构造FuncRegion(0 base)
+python3 make_funcregion.py -exon_cds GCF_000001405.25_GRCh37.p13_genomic.gff.tsv -tran GCF_000001405.25_GRCh37.p13_genomic.gff.trans.list -out GCF_000001405.25_GRCh37.p13_genomic.gff.funcregion.tsv
+python3 make_funcregion.py -exon_cds GCF_000001405.40_GRCh38.p14_genomic.gff.tsv -tran GCF_000001405.40_GRCh38.p14_genomic.gff.trans.list -out GCF_000001405.40_GRCh38.p14_genomic.gff.funcregion.tsv
+# 排序,压缩,建索引
+grep -v chromosome GCF_000001405.25_GRCh37.p13_genomic.gff.funcregion.tsv|awk '{print $1"\t"$2"\t"$3"\t"$7"|"$11"|"$8"|"$9"|"$10"|"$4"|"$5"|"$6}'|sort -k 1,1V -k 2,2n -k 3,3n > GCF_000001405.25_GRCh37.p13_genomic.gff.funcregion.sort.tsv
+bgzip -f GCF_000001405.25_GRCh37.p13_genomic.gff.funcregion.sort.tsv
+tabix -p bed GCF_000001405.25_GRCh37.p13_genomic.gff.funcregion.sort.tsv.gz
+grep -v chromosome GCF_000001405.40_GRCh38.p14_genomic.gff.funcregion.tsv|awk '{print $1"\t"$2"\t"$3"\t"$7"|"$11"|"$8"|"$9"|"$10"|"$4"|"$5"|"$6}'|sort -k 1,1V -k 2,2n -k 3,3n > GCF_000001405.40_GRCh38.p14_genomic.gff.funcregion.sort.tsv
+bgzip -f GCF_000001405.40_GRCh38.p14_genomic.gff.funcregion.sort.tsv
+tabix -p bed GCF_000001405.40_GRCh38.p14_genomic.gff.funcregion.sort.tsv.gz
+cp GCF_000001405.25_GRCh37.p13_genomic.gff.funcregion.sort.tsv.gz FuncRegion_GRCh37.tsv.gz
+cp GCF_000001405.25_GRCh37.p13_genomic.gff.funcregion.sort.tsv.gz.tbi FuncRegion_GRCh37.tsv.gz.tbi
+cp GCF_000001405.40_GRCh38.p14_genomic.gff.funcregion.sort.tsv.gz FuncRegion_GRCh38.tsv.gz
+cp GCF_000001405.40_GRCh38.p14_genomic.gff.funcregion.sort.tsv.gz.tbi FuncRegion_GRCh38.tsv.gz.tbi
+# 给提取的gff信息文件中补充特征信息(1 base)
+python3 add_intron.py GCF_000001405.25_GRCh37.p13_genomic.gff.tsv GCF_000001405.25_GRCh37.p13_genomic.gff.add_intron.tsv
+python3 add_intron.py GCF_000001405.40_GRCh38.p14_genomic.gff.tsv GCF_000001405.40_GRCh38.p14_genomic.gff.add_intron.tsv
+-------------------------------------------------------------------------------------------------------------------------------------------
+############################################################### Clinvar ###################################################################
+# 自动下载,校验,构建更新
+sh auto_download_build_clinvar.sh
+-------------------------------------------------------------------------------------------------------------------------------------------
+############################################################### HGMD ###################################################################
+# 获取HGMD变异ID对应的PubMedID
+get_hgmd_pubmed.ipynb
+# 检查HGMD的vcf格式是否有问题,个别INFO的问题可能需要手动sed替换修改
+python3 check_vcf.py HGMD_Pro_2023.1_hg19.vcf.gz
+python3 check_vcf.py HGMD_Pro_2023.1_hg38.vcf.gz
+# HGMD vcf增加PubMedID
+python add_info_to_vcf.py -c ID -t hgmd_hg19_202301_acc_pmid.tsv -i HGMD_Pro_2023.1_hg19.vcf.gz -o HGMD_Pro_2023.1_hg19.addPMID.vcf -l '##INFO=<ID=PMID,Number=A,Type=String,Description="HGMD reference PMID">'
+python add_info_to_vcf.py -c ID -t hgmd_hg38_202301_acc_pmid.tsv -i HGMD_Pro_2023.1_hg38.vcf.gz -o HGMD_Pro_2023.1_hg38.addPMID.vcf -l '##INFO=<ID=PMID,Number=A,Type=String,Description="HGMD reference PMID">'
+# 压缩,建索引
+bgzip -f HGMD_Pro_2023.1_hg19.addPMID.vcf
+bgzip -f HGMD_Pro_2023.1_hg38.addPMID.vcf
+tabix -f -p vcf HGMD_Pro_2023.1_hg19.addPMID.vcf.gz
+tabix -f -p vcf HGMD_Pro_2023.1_hg38.addPMID.vcf.gz
+-------------------------------------------------------------------------------------------------------------------------------------------
+############################################################### cytoBand ###################################################################
+# 下载
+wget https://hgdownload.cse.ucsc.edu/goldenpath/hg19/database/cytoBand.txt.gz
+mv cytoBand.txt.gz cytoBand.hg19.txt.gz
+wget https://hgdownload.cse.ucsc.edu/goldenpath/hg38/database/cytoBand.txt.gz
+mv cytoBand.txt.gz cytoBand.hg38.txt.gz
+# 构建
+python3 make_cytoband.py cytoBand.hg19.txt.gz cytoBand.hg19.vep.txt
+python3 make_cytoband.py cytoBand.hg38.txt.gz cytoBand.hg38.vep.txt
+# 压缩,建索引
+bgzip -f cytoBand.hg19.vep.txt
+bgzip -f cytoBand.hg38.vep.txt
+tabix -p bed cytoBand.hg19.vep.txt.gz
+tabix -p bed cytoBand.hg38.vep.txt.gz
+-------------------------------------------------------------------------------------------------------------------------------------------
+############################################################### dbNSFP ###################################################################
+# 参考https://asia.ensembl.org/info/docs/tools/vep/script/vep_plugins.html#dbnsfp
+wget ftp://dbnsfp:dbnsfp@dbnsfp.softgenetics.com/dbNSFP4.4a.zip
+unzip dbNSFP4.4a.zip
+zcat dbNSFP4.4a_variant.chr1.gz | head -n1 > h
+# GRCh38
+zgrep -h -v ^#chr dbNSFP4.4a_variant.chr* | sort -k1,1 -k2,2n - | cat h - | bgzip -c > dbNSFP4.4a_grch38.gz
+tabix -s 1 -b 2 -e 2 dbNSFP4.4a_grch38.gz
+# GRCh37
+zgrep -h -v ^#chr dbNSFP4.4a_variant.chr* | awk '$8 != "." ' | sort -k8,8 -k9,9n - | cat h - | bgzip -c > dbNSFP4.4a_grch37.gz
+tabix -s 8 -b 9 -e 9 dbNSFP4.4a_grch37.gz
+-------------------------------------------------------------------------------------------------------------------------------------------
+############################################################### dbscSNV ###################################################################
+# 参考https://grch37.ensembl.org/info/docs/tools/vep/script/vep_plugins.html#dbscsnv
+wget ftp://dbnsfp:dbnsfp@dbnsfp.softgenetics.com/dbscSNV1.1.zip
+unzip dbscSNV1.1.zip
+head -n1 dbscSNV1.1.chr1 > h
+# GRCh38
+cat dbscSNV1.1.chr* | grep -v ^chr | sort -k5,5 -k6,6n | cat h - | awk '$5 != "."' | bgzip -c > dbscSNV1.1_GRCh38.txt.gz
+tabix -s 5 -b 6 -e 6 -c c dbscSNV1.1_GRCh38.txt.gz
+# GRCh37
+cat dbscSNV1.1.chr* | grep -v ^chr | cat h - | bgzip -c > dbscSNV1.1_GRCh37.txt.gz
+tabix -s 1 -b 2 -e 2 -c c dbscSNV1.1_GRCh37.txt.gz
+-------------------------------------------------------------------------------------------------------------------------------------------
+############################################################### ESP6500SI ###################################################################
+# 下载
+wget -c http://evs.gs.washington.edu/evs_bulk_data/ESP6500SI-V2-SSA137.GRCh38-liftover.snps_indels.vcf.tar.gz
+tar -xzvf ESP6500SI-V2-SSA137.GRCh38-liftover.snps_indels.vcf.tar.gz
+# 构建header
+seq 1 22|awk '{print "chr"$1}' >> chr.list
+echo -e "chrX\nchrY" >> chr.list 
+grep "^##" ESP6500SI-V2-SSA137.GRCh38-liftover.chr1.snps_indels.vcf > ESP6500SI-V2-SSA137.hg19.vcf
+# 添加染色体信息
+cat hg19.header.txt >> ESP6500SI-V2-SSA137.hg19.vcf
+grep CHROM ESP6500SI-V2-SSA137.GRCh38-liftover.chr1.snps_indels.vcf >> ESP6500SI-V2-SSA137.hg19.vcf
+# 合并vcf
+cat chr.list | xargs -I {} grep -v "^#" ESP6500SI-V2-SSA137.GRCh38-liftover.{}.snps_indels.vcf | awk '{print "chr"$0}' >> ESP6500SI-V2-SSA137.hg19.vcf
+# 频率信息处理
+python3 vcf_info_trans.py ESP6500SI-V2-SSA137.hg19.vcf ESP6500SI-V2-SSA137.hg19.formatting.vcf
+# 提取vcf中需要的信息
+bcftools annotate -x "^INFO/AF,INFO/EA_AF,INFO/AA_AF,INFO/MAF" -O v -o ESP6500SI-V2-SSA137.hg19.formatting.AF.vcf ESP6500SI-V2-SSA137.hg19.formatting.vcf
+# 标准化,多个alt拆分(会造成重复的变异但频率信息不同;输入需要hg19参考基因组fasta)
+bcftools norm -m- -f hg19.fa -O z -o ESP6500SI-V2-SSA137.hg19.formatting.AF.norm.vcf.gz ESP6500SI-V2-SSA137.hg19.formatting.AF.vcf
+tabix -f -p vcf ESP6500SI-V2-SSA137.hg19.formatting.AF.norm.vcf.gz
+# hg19ToHg38(输入需要hg38参考基因组fasta)
+CrossMap.py vcf hg19ToHg38.over.chain.gz ESP6500SI-V2-SSA137.hg19.formatting.AF.norm.vcf.gz GCA_000001405.15_GRCh38_no_alt_plus_hs38d1_analysis_set.fna ESP6500SI-V2-SSA137.hg19.formatting.AF.norm.ToHg38.vcf
+# 构建header
+grep "^##" ESP6500SI-V2-SSA137.hg19.formatting.vcf |grep -v "contig=" > ESP6500SI-V2-SSA137.hg38.vcf
+cat hg38.header.txt >> ESP6500SI-V2-SSA137.hg38.vcf
+grep CHROM ESP6500SI-V2-SSA137.GRCh38-liftover.chr1.snps_indels.vcf >> ESP6500SI-V2-SSA137.hg38.vcf
+# 只保留染色体上的转换结果
+grep -v "^#" ESP6500SI-V2-SSA137.hg19.formatting.AF.norm.ToHg38.vcf|awk '$1 ~ /^(chr[0-9XYM]+)$/ {print}' >> ESP6500SI-V2-SSA137.hg38.vcf
+# 排序,建索引
+bcftools sort -O z -o ESP6500SI-V2-SSA137.hg38.sort.vcf.gz ESP6500SI-V2-SSA137.hg38.vcf
+tabix -f -p vcf ESP6500SI-V2-SSA137.hg38.sort.vcf.gz
+cp ESP6500SI-V2-SSA137.hg19.formatting.AF.norm.vcf.gz ESP6500SI-V2-SSA137.hg19.vcf.gz
+cp ESP6500SI-V2-SSA137.hg19.formatting.AF.norm.vcf.gz.tbi ESP6500SI-V2-SSA137.hg19.vcf.gz.tbi
+cp ESP6500SI-V2-SSA137.hg38.sort.vcf.gz ESP6500SI-V2-SSA137.hg38.vcf.gz
+cp ESP6500SI-V2-SSA137.hg38.sort.vcf.gz.tbi ESP6500SI-V2-SSA137.hg38.vcf.gz.tbi
+-------------------------------------------------------------------------------------------------------------------------------------------
+############################################################### ExAC ###################################################################
+# 下载
+wget -c https://storage.googleapis.com/gcp-public-data--gnomad/legacy/exac_browser/ExAC.r1.sites.vep.vcf.gz
+# 构建header
+less ExAC.r1.sites.vep.vcf.gz|head -n 1000|grep "^#" | grep -v "contig=<ID=GL" | grep -v "contig=<ID=NC" > header.txt
+sed -i 's/contig=<ID=/contig=<ID=chr/g' header.txt
+sed -i 's/chrMT/chrM/g' header.txt
+# 保留染色体和变异增加chr前缀
+zcat ExAC.r1.sites.vep.vcf.gz|grep -v "^#"|awk '{print "chr"$0}'|awk '$1 ~ /^(chr[0-9XYM]+)$/ {print}'|cat header.txt - | bgzip > ExAC.r1.sites.vep.add_chr.vcf.gz
+# 标准化,多个alt拆分(会造成重复的变异但频率信息不同;输入需要hg19参考基因组fasta)
+bcftools norm -m- -f hg19.fa -O z -o ExAC.r1.sites.vep.add_chr.norm.vcf.gz ExAC.r1.sites.vep.add_chr.vcf.gz
+tabix -f -p vcf ExAC.r1.sites.vep.add_chr.vcf.gz
+# vcf信息处理
+python3 process_ExAC.py ExAC.r1.sites.vep.add_chr.norm.vcf.gz ExAC.r1.sites.vep.add_chr.norm.Lite.vcf
+bgzip -f ExAC.r1.sites.vep.add_chr.norm.Lite.vcf
+tabix -f -p vcf ExAC.r1.sites.vep.add_chr.norm.Lite.vcf.gz
+# hg19ToHg38(输入需要hg38参考基因组fasta)
+CrossMap.py vcf hg19ToHg38.over.chain.gz ExAC.r1.sites.vep.add_chr.norm.Lite.vcf.gz GCA_000001405.15_GRCh38_no_alt_plus_hs38d1_analysis_set.fna ExAC.r1.sites.vep.add_chr.norm.Lite.ToHg38.vcf
+# 构建header
+grep "^##" ExAC.r1.sites.vep.add_chr.norm.Lite.ToHg38.vcf|grep -v "contig=" > ExAC.r1.sites.vep.add_chr.norm.Lite.ToHg38.hg38.vcf
+cat hg38.header.txt >> ExAC.r1.sites.vep.add_chr.norm.Lite.ToHg38.hg38.vcf
+grep CHROM ExAC.r1.sites.vep.add_chr.norm.Lite.ToHg38.vcf >> ExAC.r1.sites.vep.add_chr.norm.Lite.ToHg38.hg38.vcf
+# 只保留染色体上的转换结果
+grep -v "^#" ExAC.r1.sites.vep.add_chr.norm.Lite.ToHg38.vcf|awk '$1 ~ /^(chr[0-9XYM]+)$/ {print}' >> ExAC.r1.sites.vep.add_chr.norm.Lite.ToHg38.hg38.vcf
+# 异常值替换
+sed -i 's/AC_Adj0_Filter/NewCut_Filter/g' ExAC.r1.sites.vep.add_chr.norm.Lite.ToHg38.hg38.vcf
+# 排序,建索引
+bcftools sort -O z -o ExAC.r1.sites.vep.add_chr.norm.Lite.ToHg38.hg38.vcf.gz ExAC.r1.sites.vep.add_chr.norm.Lite.ToHg38.hg38.vcf
+tabix -f -p vcf ExAC.r1.sites.vep.add_chr.norm.Lite.ToHg38.hg38.vcf.gz
+cp ExAC.r1.sites.vep.add_chr.norm.Lite.ToHg38.hg38.vcf.gz ExAC.r1.hg38.vcf.gz
+cp ExAC.r1.sites.vep.add_chr.norm.Lite.ToHg38.hg38.vcf.gz.tbi ExAC.r1.hg38.vcf.gz.tbi
+cp ExAC.r1.sites.vep.add_chr.norm.Lite.vcf.gz ExAC.r1.hg19.vcf.gz
+cp ExAC.r1.sites.vep.add_chr.norm.Lite.vcf.gz.tbi ExAC.r1.hg19.vcf.gz.tbi
+-------------------------------------------------------------------------------------------------------------------------------------------
+############################################################### gwasCatalog ###################################################################
+## 数据来源 UCSC Table Browser
+#group	track	table
+Phenotype and Literature	GWAS Catalog	gwasCatalog
+# 格式处理
+python3 gwas_tsv_to_vcf.py gwasCatalog-hg19-2022-05-11.tsv header.hg19.vcf hg19.fa gwasCatalog-hg19-2022-05-11.vcf
+python3 gwas_tsv_to_vcf.py gwasCatalog-hg38-2022-05-11.tsv header.hg38.vcf hg38.fa gwasCatalog-hg38-2022-05-11.vcf
+# 排序,建索引
+bcftools sort -O z -o gwasCatalog-hg19-2022-05-11.sort.vcf.gz gwasCatalog-hg19-2022-05-11.vcf
+bcftools sort -O z -o gwasCatalog-hg38-2022-05-11.sort.vcf.gz gwasCatalog-hg38-2022-05-11.vcf
+tabix -p vcf gwasCatalog-hg19-2022-05-11.sort.vcf.gz
+tabix -p vcf gwasCatalog-hg38-2022-05-11.sort.vcf.gz
+cp gwasCatalog-hg19-2022-05-11.sort.vcf.gz gwasCatalog.hg19.vcf.gz
+cp gwasCatalog-hg19-2022-05-11.sort.vcf.gz.tbi gwasCatalog.hg19.vcf.gz.tbi
+cp gwasCatalog-hg38-2022-05-11.sort.vcf.gz gwasCatalog.hg38.vcf.gz
+cp gwasCatalog-hg38-2022-05-11.sort.vcf.gz.tbi gwasCatalog.hg38.vcf.gz.tbi
+-------------------------------------------------------------------------------------------------------------------------------------------
+############################################################### Pfam ###################################################################
+## 数据来源 UCSC Table Browser
+#group	track	table
+Genes and Gene Predictions	Pfam in GENCODE	ucscGenePfam
+Genes and Gene Predictions	Pfam in UCSC Gene	ucscGenePfam
+# 格式处理
+zgrep -v '^#bin' ucscGenePfam-hg19-2017-04-07.tsv.gz|cut -f2-5|awk '$1 ~ /^(chr[0-9XYM]+)$/ {print}'|sort -k1,1V -k2,2n -k3,3n|bgzip -f > Pfam.hg19.bed.gz
+tabix -p bed Pfam.hg19.bed.gz
+zgrep -v '^#bin' ucscGenePfam-hg38-2023-08-22.tsv.gz|cut -f2-5|awk '$1 ~ /^(chr[0-9XYM]+)$/ {print}'|sort -k1,1V -k2,2n -k3,3n|bgzip -f > Pfam.hg38.bed.gz
+tabix -p bed Pfam.hg38.bed.gz
+-------------------------------------------------------------------------------------------------------------------------------------------
+############################################################### phyloP ###################################################################
+nohup wget -c http://hgdownload.cse.ucsc.edu/goldenPath/hg19/phyloP46way/placentalMammals.phyloP46way.bw &
+nohup wget -c http://hgdownload.cse.ucsc.edu/goldenPath/hg19/phyloP46way/vertebrate.phyloP46way.bw &
+nohup wget -c https://hgdownload.cse.ucsc.edu/goldenPath/hg38/phyloP100way/hg38.phyloP100way.bw &
+nohup wget -c https://hgdownload.cse.ucsc.edu/goldenPath/hg38/phyloP470way/hg38.phyloP470way.bw &
+-------------------------------------------------------------------------------------------------------------------------------------------
+############################################################### RefSeq_transcripts_alignments ###################################################################
+nohup wget -c https://ftp.ncbi.nlm.nih.gov/genomes/refseq/vertebrate_mammalian/Homo_sapiens/annotation_releases/105.20220307/GCF_000001405.25_GRCh37.p13/RefSeq_transcripts_alignments/GCF_000001405.25_GRCh37.p13_knownrefseq_alns.bam &
+nohup wget -c https://ftp.ncbi.nlm.nih.gov/genomes/refseq/vertebrate_mammalian/Homo_sapiens/annotation_releases/110/GCF_000001405.40_GRCh38.p14/RefSeq_transcripts_alignments/GCF_000001405.40_GRCh38.p14_knownrefseq_alns.bam & 
+-------------------------------------------------------------------------------------------------------------------------------------------
+############################################################### Repeats ###################################################################
+## 数据来源 UCSC Table Browser
+#group	track	table
+Repeats	RepeatMasker	rmsk
+Repeats	Segmental Dups	genomicSuperDups
+Repeats	Simple Repeats	simpleRepeat
+# 格式处理
+zgrep -v '^#bin' genomicSuperDups-hg19-2011-09-26.tsv.gz|cut -f2-4|awk '$1 ~ /^(chr[0-9XYM]+)$/ {print $0"\tdup"}'|sort -k1,1 -k2,2n -k3,3n|bedtools merge -c 4 -o first -i - | bgzip -f > genomicSuperDups-hg19.sort.merge.tsv.gz
+zgrep -v '^#bin' genomicSuperDups-hg38-2014-10-14.tsv.gz|cut -f2-4|awk '$1 ~ /^(chr[0-9XYM]+)$/ {print $0"\tdup"}'|sort -k1,1 -k2,2n -k3,3n|bedtools merge -c 4 -o first -i - | bgzip -f > genomicSuperDups-hg38.sort.merge.tsv.gz
+zgrep -v '^#bin' simpleRepeat-hg19-2020-02-20.tsv.gz|cut -f2-5|awk '$1 ~ /^(chr[0-9XYM]+)$/ {print}'|sort -k1,1 -k2,2n -k3,3n|bedtools merge -c 4 -o first -i - | bgzip -f > simpleRepeat-hg19.sort.merge.tsv.gz 
+zgrep -v '^#bin' simpleRepeat-hg38-2022-10-18.tsv.gz|cut -f2-5|awk '$1 ~ /^(chr[0-9XYM]+)$/ {print}'|sort -k1,1 -k2,2n -k3,3n|bedtools merge -c 4 -o first -i - | bgzip -f > simpleRepeat-hg38.sort.merge.tsv.gz 
+zgrep -v '^#bin' rmsk-hg19-2020-02-20.tsv.gz|cut -f6-8,10-13|awk '$1 ~ /^(chr[0-9XYM]+)$/ {print}'|sort -k1,1 -k2,2n -k3,3n|bedtools merge -c 4,5,6,7 -o distinct,distinct,distinct,distinct -delim "&" -i -|awk '{print $1"\t"$2"\t"$3"\t"$5"|"$6"|"$7"|"$4}'|bgzip -f > rmsk-hg19.sort.merge.tsv.gz
+zgrep -v '^#bin' rmsk-hg38-2022-10-18.tsv.gz|cut -f6-8,10-13|awk '$1 ~ /^(chr[0-9XYM]+)$/ {print}'|sort -k1,1 -k2,2n -k3,3n|bedtools merge -c 4,5,6,7 -o distinct,distinct,distinct,distinct -delim "&" -i -|awk '{print $1"\t"$2"\t"$3"\t"$5"|"$6"|"$7"|"$4}'|bgzip -f > rmsk-hg38.sort.merge.tsv.gz
+zcat *-hg19.sort.merge.tsv.gz|sort -k1,1V -k2,2n -k3,3n|bgzip -f > Repeats.hg19.bed.gz
+tabix -p bed Repeats.hg19.bed.gz
+zcat *-hg38.sort.merge.tsv.gz|sort -k1,1V -k2,2n -k3,3n|bgzip -f > Repeats.hg38.bed.gz
+tabix -p bed Repeats.hg38.bed.gz
+-------------------------------------------------------------------------------------------------------------------------------------------
+############################################################### REVEL ###################################################################
+# https://sites.google.com/site/revelgenomics/downloads
+unzip revel-v1.3_all_chromosomes.zip
+cat revel_with_transcript_ids | tr "," "\t" > tabbed_revel.tsv
+sed '1s/.*/#&/' tabbed_revel.tsv > new_tabbed_revel.tsv
+bgzip new_tabbed_revel.tsv
+
+# for GRCh37:
+tabix -f -s 1 -b 2 -e 2 new_tabbed_revel.tsv.gz
+# for GRCh38:
+zcat new_tabbed_revel.tsv.gz | head -n1 > h
+zgrep -h -v ^#chr new_tabbed_revel.tsv.gz | awk '$3 != "." ' | sort -k1,1 -k3,3n - | cat h - | bgzip -c > new_tabbed_revel_grch38.tsv.gz
+tabix -f -s 1 -b 3 -e 3 new_tabbed_revel_grch38.tsv.gz
+
+mv new_tabbed_revel.tsv.gz revel-v1.3_grch37.tsv.gz
+mv new_tabbed_revel.tsv.gz.tbi revel-v1.3_grch37.tsv.gz.tbi
+mv new_tabbed_revel_grch38.tsv.gz revel-v1.3_grch38.tsv.gz
+mv new_tabbed_revel_grch38.tsv.gz.tbi revel-v1.3_grch38.tsv.gz.tbi
+-------------------------------------------------------------------------------------------------------------------------------------------
+

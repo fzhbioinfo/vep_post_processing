@@ -1,0 +1,24 @@
+rename_first: config/rename_first.list
+trans_info_GRCh37: config/trans_info_GRCh37.txt
+trans_info_GRCh38: config/trans_info_GRCh38.txt
+id_symbol_GRCh37: config/id_symbol_GRCh37.txt
+id_symbol_GRCh38: config/id_symbol_GRCh38.txt
+exon_num_GRCh37: config/exon_num_GRCh37.txt
+exon_num_GRCh38: config/exon_num_GRCh38.txt
+id_inheritance: config/id_inheritance.txt
+refseq_ensembl: config/refseq_ensembl.txt
+revel_GRCh37: ../../db/GRCh37/vep/revel.tsv.gz
+revel_GRCh38: ../../db/GRCh38/vep/revel.tsv.gz
+spliceai_snv_GRCh37: ../../db/GRCh37/vep/spliceai.snv.vcf.gz
+spliceai_snv_GRCh38: ../../db/GRCh38/vep/spliceai.snv.vcf.gz
+spliceai_indel_GRCh37: ../../db/GRCh37/vep/spliceai.indel.vcf.gz
+spliceai_indel_GRCh38: ../../db/GRCh38/vep/spliceai.indel.vcf.gz
+spliceai_threshold: 0.2
+gap_c_p_GRCh37: config/transcript_gap_c_p.tsv.gz
+grantham: config/Grantham.tsv
+max_af_list:
+    - AF
+    - ESP6500_AF
+    - ExAC_AF
+    - GnomAD_AF
+    - GnomAD_AF_eas
