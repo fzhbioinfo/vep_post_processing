@@ -143,10 +143,10 @@ def cal_max_af(af_list: list) -> str:
     :return: 最大AF
     :rtype: str
     """
-    af = set(af_list) - set(['.', '-'])
-    if af:
+    af = set(af_list) - set(['.', '-', ''])
+    try:
         max_af = str(max([float(a) for a in af]))
-    else:
+    except:
         max_af = '-'
     return max_af
 
